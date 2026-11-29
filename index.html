@@ -551,6 +551,15 @@ body.lt .acpg{box-shadow:0 0 0 200vmax #e9dafc}
 /* PIN લિસ્ટ: Short નામ એક જ લીટીમાં */
 .alpl td.sn{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
 @media screen and (max-width:370px){.alt.alpl{font-size:11px}.alt.alpl th,.alt.alpl td{padding-left:3px;padding-right:3px}.alt.alpl td.sn{font-size:10.5px}}
+.sheet>.shbar{position:sticky;top:-20px;z-index:6;display:flex;align-items:center;gap:8px;margin:-20px -18px 10px;padding:12px 14px 10px;background:inherit;border-bottom:1px solid rgba(214,166,88,.45)}
+body.lt .sheet>.shbar{background:#fbf2fb}
+.sheet>.shbar>h3{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.35}
+.sheet>.shbar>button.shx{flex:none;width:44px;height:44px;margin:0;padding:0;border-radius:50%;border:1.5px solid #e2b968;background:#fff;color:#4a1766;font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+.sheet>.shbar>button.sha{flex:none;width:auto;min-height:44px;margin:0;padding:8px 18px;border-radius:24px;font:inherit;font-size:16px;font-weight:800;white-space:nowrap;cursor:pointer}
+.sheet>.shbar>button.sha.b1{border:0}
+.ov .sheet input,.ov .sheet textarea{scroll-margin:76px 0 12px}
+.ov[data-kb] .sheet textarea{min-height:64px;max-height:26dvh}
+@media (max-width:370px){.sheet>.shbar>h3{font-size:16px}.sheet>.shbar>button.sha{padding:6px 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -578,7 +587,7 @@ body.lt .acpg{box-shadow:0 0 0 200vmax #e9dafc}
 <button id="abtn" type="button">🛠 ઍડમિન</button>
 <nav id="nav">
   <button class="on" data-t="0"><span class="ic"><span class="dt"><i id="dtm">નવે</i><b id="dtd">૨૫</b></span></span>દિવસ</button>
-  <button data-t="1"><span class="ic">📆</span>બધા દિવસ</button>
+  <button data-t="1"><span class="ic">📋</span>બધા દિવસ</button>
   <button data-t="2"><span class="ic">🛕</span>સ્થળો</button>
   <button data-t="3"><span class="ic">👥</span>ઍડમિન</button>
   <button data-t="4"><span class="ic">☰</span>વધુ</button>
@@ -768,8 +777,8 @@ function editItem(i){
 }
 /* ---------- બધા દિવસ ---------- */
 function renderAll(){
-  if(!ADM){const ti=todayIdx();$('t1').innerHTML=`<div class="bar"><span>📆</span>બધા દિવસ<button class="add" data-help>🆘 મદદ</button></div><div class="vsub">સમગ્ર યાત્રા કાર્યક્રમ</div>`+S.days.slice(0,nDays()).map((d,i)=>{const ph=[...d.items.map(r=>r.pl),key(d.night)].find(p=>p&&PHOTO[p]);return `<button class="vday ${i==ti?'today':''}" data-day="${i}"><span class="vph" ${ph?`style="background-image:url(${PHOTO[ph]})"`:''}>${ph?'':'🛕'}</span><span class="vin"><b>દિવસ ${gu(i+1)}${i==ti?' • આજે':''}</b><i>📅 ${dShort(i)} ${gu(dayDate(i).getUTCFullYear())}</i><span>📍 ${esc(d.items.filter(r=>!r.n&&r.pl).map(r=>key(r.pl)).join(', ')||key(d.night))}</span></span><em>›</em></button>`}).join('');return}
-  $('t1').innerHTML=`<div class="bar"><span>📆</span>${gu(nDays())} દિવસ</div><div class="grid3">${S.days.slice(0,nDays()).map((d,i)=>`<button class="cell ${i==sel?'cur':''}" data-day="${i}"><b>${gu(i+1)}</b><i>${dShort(i)}</i><span>${esc(key(d.night))}${String(d.night).includes('?')?' ❓':''}</span></button>`).join('')}</div>`;
+  if(!ADM){const ti=todayIdx();$('t1').innerHTML=`<div class="bar">બધા દિવસ<button class="add" data-help>🆘 મદદ</button></div><div class="vsub">સમગ્ર યાત્રા કાર્યક્રમ</div>`+S.days.slice(0,nDays()).map((d,i)=>{const ph=[...d.items.map(r=>r.pl),key(d.night)].find(p=>p&&PHOTO[p]);return `<button class="vday ${i==ti?'today':''}" data-day="${i}"><span class="vph" ${ph?`style="background-image:url(${PHOTO[ph]})"`:''}>${ph?'':'🛕'}</span><span class="vin"><b>દિવસ ${gu(i+1)}${i==ti?' • આજે':''}</b><i>${dShort(i)} ${gu(dayDate(i).getUTCFullYear())}</i><span>📍 ${esc(d.items.filter(r=>!r.n&&r.pl).map(r=>key(r.pl)).join(', ')||key(d.night))}</span></span><em>›</em></button>`}).join('');return}
+  $('t1').innerHTML=`<div class="bar">${gu(nDays())} દિવસ</div><div class="grid3">${S.days.slice(0,nDays()).map((d,i)=>`<button class="cell ${i==sel?'cur':''}" data-day="${i}"><b>${gu(i+1)}</b><i>${dShort(i)}</i><span>${esc(key(d.night))}${String(d.night).includes('?')?' ❓':''}</span></button>`).join('')}</div>`;
 }
 /* ---------- સ્થળો ---------- */
 const isPl=n=>GEO[n]||S.glory[n]||S.cp.some(c=>c.n==n);
@@ -964,6 +973,20 @@ function settings(){
   modal({title:'તારીખ અને નામ',fields:[{k:'n',l:'યાત્રાનું નામ',v:S.name},{k:'s',l:'યાત્રા શરૂ તારીખ',t:'date',v:S.start},{k:'e',l:'યાત્રા પૂરી તારીખ',t:'date',v:S.end}],save:v=>{if(v.n.trim())S.name=v.n.trim();if(v.s)S.start=v.s;if(v.e)S.end=v.e;document.title=S.name;save();init()}});
 }
 /* ---------- મોડલ / ટોસ્ટ ---------- */
+/* ✕ અને મોકલો/સાચવો બટન ઉપર; કીબોર્ડ ખૂલે ત્યારે બારી તેની ઉપર રહે */
+function shTop(ov){const s=ov.querySelector(':scope>.sheet');if(!s||s.querySelector(':scope>.shbar'))return;const h=s.querySelector(':scope>h3'),c=[...s.querySelectorAll('.btns>button[data-c]')].pop();if(!h||!c)return;
+ const bar=document.createElement('div');bar.className='shbar';s.insertBefore(bar,h);bar.appendChild(h);
+ const m=s.querySelector('#hmb');if(m){const f=m.closest('form'),b=f.querySelector('button.sgb');if(b){f.id='hmf';b.setAttribute('form','hmf');b.classList.add('sha');bar.appendChild(b)}}
+ s.querySelectorAll('button[data-s],button[data-send],button[data-mine],button[data-sgs]').forEach(b=>{b.classList.add('sha');bar.appendChild(b)});
+ const row=c.parentNode;c.className='shx';c.textContent='✕';c.setAttribute('aria-label','બંધ');bar.appendChild(c);if(!row.children.length)row.remove()}
+function kbFit(){const vv=window.visualViewport;if(!vv)return;const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1,open=vv.scale<1.05&&window.innerHeight-vv.height>120;
+ document.querySelectorAll('.ov').forEach(o=>{const s=o.querySelector(':scope>.sheet');if(!s)return;
+  if(open){o.dataset.kb='1';Object.assign(o.style,{top:vv.offsetTop/z+'px',height:vv.height/z+'px',bottom:'auto',alignItems:'flex-start'});s.style.maxHeight='100%'}
+  else if(o.dataset.kb){delete o.dataset.kb;Object.assign(o.style,{top:'',height:'',bottom:'',alignItems:''});s.style.maxHeight=''}});
+ if(open){const a=document.activeElement;if(a&&a.matches('.ov .sheet input,.ov .sheet textarea'))a.scrollIntoView({block:'nearest'})}}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbFit);visualViewport.addEventListener('scroll',kbFit)}
+document.addEventListener('focusin',()=>setTimeout(kbFit,250));
+new MutationObserver(()=>{let n=0;document.querySelectorAll('.ov').forEach(o=>{shTop(o);if(!o.dataset.kb)n=1});if(n)kbFit()}).observe(document.body,{childList:true,subtree:true});
 function modal({title,info,fields,save:sv,del}){
   const ov=document.createElement('div');ov.className='ov';
   ov.innerHTML=`<div class="sheet"><h3>${esc(title)}</h3>${info||''}${fields.map(f=>`<label>${f.l}</label>${f.t=='select'?`<select data-k="${f.k}">${f.o.map(o=>`<option ${o==f.v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:f.t=='area'?`<textarea data-k="${f.k}" rows="4">${esc(f.v)}</textarea>`:`<input data-k="${f.k}" type="${f.t||'text'}" value="${esc(f.v)}">`}`).join('')}<div class="btns"><button class="b1" data-s>સાચવો</button><button class="b2" data-c>રદ</button>${del?'<button class="b3" data-d>🗑</button>':''}</div></div>`;
@@ -1114,7 +1137,7 @@ function pdfPick(){const mp=mainPlaces().map(p=>p.n),sel={},open={};
    }catch(err){ov.innerHTML='<div class="sheet"><h3>⚠️ PDF બની શકી નહીં</h3><div class="inf">ફરી પ્રયત્ન કરો. ઓછા સ્થળ પસંદ કરવાથી પણ ચાલશે.</div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';ov.onclick=ev=>{if(ev.target==ov||ev.target.closest('[data-c]'))ov.remove()};console.error(err)}}}}
 function printAll(){pdfPick()}
 function openMenu(){const ov=document.createElement('div');ov.className='ov';
- ov.innerHTML='<div class="sheet"><h3>☰ સેટિંગ</h3>'+(ADM?'<label>થીમ / કલર (ફક્ત એડમિન)</label><div class="thm">'+Object.keys(THEMES).map(k=>'<button data-th="'+k+'" class="'+((S.theme||DEF_TH)==k?'on':'')+'" style="background:'+THEMES[k].sw+'">'+k+'</button>').join('')+'</div>':'')+'<button class="sl" data-a="print">🖨 બધા સ્થળોનો મહિમા – આઉટપુટ (પ્રિન્ટ / PDF)</button><button class="sl" data-a="edit">✏️ '+(S.edit?'ફેરફાર બંધ કરો':'ફેરફાર ચાલુ કરો')+'</button><button class="sl" data-a="home">🏠 હોમ પેજ</button><button class="sl" data-a="upd">🔄 નવું વર્ઝન તપાસો / રિફ્રેશ</button><button class="sl" data-a="set">📅 તારીખ અને નામ</button>'+'<div style="text-align:center;color:var(--mut);font-size:12px;margin-top:8px">વર્ઝન '+VER+'</div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
+ ov.innerHTML='<div class="sheet"><h3>☰ સેટિંગ</h3>'+(ADM?'<label>થીમ / કલર (ફક્ત એડમિન)</label><div class="thm">'+Object.keys(THEMES).map(k=>'<button data-th="'+k+'" class="'+((S.theme||DEF_TH)==k?'on':'')+'" style="background:'+THEMES[k].sw+'">'+k+'</button>').join('')+'</div>':'')+'<button class="sl" data-a="print">🖨 બધા સ્થળોનો મહિમા – આઉટપુટ (પ્રિન્ટ / PDF)</button><button class="sl" data-a="edit">✏️ '+(S.edit?'ફેરફાર બંધ કરો':'ફેરફાર ચાલુ કરો')+'</button><button class="sl" data-a="home">🏠 હોમ પેજ</button><button class="sl" data-a="upd">🔄 નવું વર્ઝન તપાસો / રિફ્રેશ</button><button class="sl" data-a="set">✏️ તારીખ અને નામ</button>'+'<div style="text-align:center;color:var(--mut);font-size:12px;margin-top:8px">વર્ઝન '+VER+'</div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
  document.body.appendChild(ov);
  ov.onclick=e=>{const t=e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();return}
   if(t.dataset.th){S.theme=t.dataset.th;save();applyTheme();ov.querySelectorAll('.thm button').forEach(b=>b.classList.toggle('on',b.dataset.th==S.theme))}
@@ -1125,7 +1148,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-11-29-109';
+const VER='2026-11-29-110';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1134,7 +1157,7 @@ $('updb').onclick=refreshApp;
 chkVer();setInterval(chkVer,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkVer()});
 
 /* ---------- જાહેર હોમ પેજ: નીચે “વર્ઝન” પર બે વાર ટેપ કરતાં યાત્રા ખૂલે ---------- */
-function showHome(){try{const st=new Date((S.start||'2027-09-21')+'T00:00:00');$('hst').innerHTML='<span>🗓 '+gu(st.getDate())+' '+MON[st.getMonth()]+' '+gu(st.getFullYear())+'</span>'}catch(e){}try{const f=v=>{const p=v.split('-').map(Number);return gu(p[2])+' '+MON[p[1]-1]},st=S.start||'2027-09-21',en=S.end||'2027-10-14';$('hdt').innerHTML=f(st)+' થી '+f(en)+' '+gu(en.slice(0,4))}catch(e){}$('hv').textContent='વર્ઝન '+VER;$('home').classList.add('on')}
+function showHome(){try{const st=new Date((S.start||'2027-09-21')+'T00:00:00');$('hst').innerHTML='<span>'+gu(st.getDate())+' '+MON[st.getMonth()]+' '+gu(st.getFullYear())+'</span>'}catch(e){}try{const f=v=>{const p=v.split('-').map(Number);return gu(p[2])+' '+MON[p[1]-1]},st=S.start||'2027-09-21',en=S.end||'2027-10-14';$('hdt').innerHTML=f(st)+' થી '+f(en)+' '+gu(en.slice(0,4))}catch(e){}$('hv').textContent='વર્ઝન '+VER;$('home').classList.add('on')}
 function openYatra(){$('home').classList.remove('on');sub=null;renderAll();renderMore();show(ADM?0:1);ntEnter();if(!ADM){const c=document.querySelector('.vday.today');if(c)c.scrollIntoView({block:'center'})}}
 $('hyt').addEventListener('click',()=>yatGate());
 $('abtn').addEventListener('click',()=>{if(!ADM)return;libSheet('🛠 ઍડમિન',[['lg','🔑 Login'],['acc','💰 Account']].concat(alSes()&&roleGet()==='main'?[['yo','🛕 Yatra ON / OFF']]:[],[['view','👁 Pilgrim View']]).concat(alSes()?(roleGet()==='main'?[['adm','👥 Admins']]:[]).concat([['pw','🔒 Password']]):[]).map(([k,t])=>'<button class="sl" data-ad="'+k+'">'+t+'</button>').join(''));const o=[...document.querySelectorAll('.ov')].pop();o.onclick=e=>{const k=e.target.dataset.ad;if(e.target!=o&&!k&&e.target.dataset.c===undefined)return;o.remove();if(k=='lg')alOpen();else if(k=='adm')admList();else if(k=='yo')yatraSheet();else if(k=='pw')pwSheet();else if(k=='acc'){sub='acc';show(4);renderMore()}else if(k=='set')settings();else if(k=='yat'){sub=null;show(3)}else if(k=='view'){ADM=false;document.body.classList.add('vw');bellUp();sub=null;render();showHome()}}});
@@ -1441,7 +1464,7 @@ function acForm(old){if(old?!acCanEdit(old):!acCanAdd())return;const isNote=old?
   ov.innerHTML='<div class="sheet"><button type="button" class="acdn" data-c aria-label="બંધ">'+acI('down')+'</button><form novalidate>'+(isNote?'':'<div class="acseg" id="ackinds"></div>')+'<div class="acline"><input id="actitle" maxlength="120" autocomplete="off" enterkeyhint="next" placeholder="'+(isNote?'મથાળું':'વિગત લખો')+'" aria-label="વિગત">'+(isNote?'':'<input id="acamt" inputmode="decimal" autocomplete="off" placeholder="રકમ" aria-label="રકમ">')+'<button class="acok" type="submit" aria-label="સાચવો">'+acI('tick')+'</button></div><textarea id="acnote" rows="'+(isNote?6:2)+'" maxlength="2000" placeholder="'+(isNote?'નોટ લખો':'Description (વધુ નોંધ)')+'" aria-label="નોટ"></textarea><div class="acwhen"><input id="acfd" type="date" aria-label="તારીખ"><input id="acft" type="time" aria-label="સમય"></div><div class="ale" role="status"></div></form></div>';
   document.body.appendChild(ov);const q=s=>ov.querySelector(s);
   /* કીબોર્ડ ખૂલે ત્યારે શીટ એની ઉપર રહે */
-  const vv=window.visualViewport,fit=()=>{if(!ov.isConnected){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit);return}ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';ov.style.bottom='auto'};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+  
   q('#actitle').value=old?acTitle(old).slice(0,120):'';if(!isNote)q('#acamt').value=old?String(Number(old.amount)):'';q('#acfd').value=old?old.entry_date:(AC.tab==='day'?AC.date:acToday());q('#acft').value=old?acT(old):acNow();q('#acnote').value=old?old.note:'';
   q('#acft').oninput=()=>{ownTime=true};
   q('#actitle').onkeydown=e=>{if(e.key==='Enter'&&!isNote){e.preventDefault();q('#acamt').focus()}};
@@ -1666,7 +1689,7 @@ function ntSeen(){const L=ntList();if(L.length)lsS(NSK,JSON.stringify([...new Se
 const ntOld=()=>ADM?(S.notes||[]).filter(n=>!n.demo&&n.t):[];
 function ntDraw(r){const box=document.querySelector('.ov.nts .nls');if(box){const L=ntList(),old=ntOld();
     if(r!==undefined)box.dataset.r=r;const st=+box.dataset.r||0;
-    box.innerHTML=!ntWho()?'<div class="emp">સૂચના જોવા યાત્રામાં લોગિન કરો.</div>':(st<0?'<div class="vsub">નવી સૂચના ન આવી. ઇન્ટરનેટ ચેક કરો.</div>':'')+L.map(n=>'<div class="ntc '+(n.important?'imp':'')+'"><div class="h"><span>'+(n.important?'⚠️ ':'📢 ')+esc(n.title)+'</span>'+(ADM?'<button class="ib" data-ne="'+esc(n.id)+'" aria-label="ફેરફાર">✏️</button>':'')+'</div>'+(n.when_text?'<div class="d">📅 '+esc(n.when_text)+'</div>':'')+(n.body?'<p>'+esc(n.body)+'</p>':'')+'<div class="d">'+esc(new Date(n.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div></div>').join('')+(!L.length?'<div class="emp">'+(st?'હજી કોઈ સૂચના નથી.':'સૂચના લાવી રહ્યા છીએ…')+'</div>':'')+(old.length?'<div class="sgl">ફક્ત આ ફોનમાં રહેલી જૂની સૂચના</div>'+old.map((n,i)=>'<div class="ntc"><div class="h"><span>'+esc(n.t)+'</span><button class="ib" data-no="'+i+'">📤 મોકલો</button></div>'+(n.b?'<p>'+esc(n.b)+'</p>':'')+'</div>').join(''):'');
+    box.innerHTML=!ntWho()?'<div class="emp">સૂચના જોવા યાત્રામાં લોગિન કરો.</div>':(st<0?'<div class="vsub">નવી સૂચના ન આવી. ઇન્ટરનેટ ચેક કરો.</div>':'')+L.map(n=>'<div class="ntc '+(n.important?'imp':'')+'"><div class="h"><span>'+(n.important?'⚠️ ':'📢 ')+esc(n.title)+'</span>'+(ADM?'<button class="ib" data-ne="'+esc(n.id)+'" aria-label="ફેરફાર">✏️</button>':'')+'</div>'+(n.when_text?'<div class="d">'+esc(n.when_text)+'</div>':'')+(n.body?'<p>'+esc(n.body)+'</p>':'')+'<div class="d">'+esc(new Date(n.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div></div>').join('')+(!L.length?'<div class="emp">'+(st?'હજી કોઈ સૂચના નથી.':'સૂચના લાવી રહ્યા છીએ…')+'</div>':'')+(old.length?'<div class="sgl">ફક્ત આ ફોનમાં રહેલી જૂની સૂચના</div>'+old.map((n,i)=>'<div class="ntc"><div class="h"><span>'+esc(n.t)+'</span><button class="ib" data-no="'+i+'">📤 મોકલો</button></div>'+(n.b?'<p>'+esc(n.b)+'</p>':'')+'</div>').join(''):'');
     ntSeen()}bellUp()}
 function noteOpen(){document.querySelectorAll('.ov.nts').forEach(o=>o.remove());const ov=document.createElement('div');ov.className='ov nts';
   ov.innerHTML='<div class="sheet"><h3>🔔 સૂચનાઓ</h3><div class="npx"></div>'+(ADM?'<button class="b1" data-na style="width:100%;margin-bottom:10px;border:0;border-radius:14px;padding:11px;font-weight:800">➕ નવી સૂચના</button>':'')+'<div class="nls"></div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
