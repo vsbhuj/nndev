@@ -483,8 +483,8 @@ body.lt #spl>img{width:min(360px,calc(44vh / var(--z)))}
 #t0.on,#t3.on{width:100%;max-width:820px;margin-left:auto;margin-right:auto}
 #t2 .pg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 /* તીર્થ લિસ્ટ: ક્રમ ઉપરથી નીચે, પછી બાજુના ખાનામાં */
-body.lt .sheet:has(.lhd),.sheet:has(.lhd){max-width:980px}
-.sheet .pl:not([hidden]){display:block;columns:3 240px;column-gap:12px}
+body.lt .sheet:has(.lhd),.sheet:has(.lhd){max-width:560px}
+.sheet .pl:not([hidden]){display:flex;flex-direction:column;columns:auto}
 .sheet .pl>*{break-inside:avoid;margin-bottom:9px}
 .sheet .pl.npl:not([hidden]){margin-left:0}
 /* હોમ: ઊભું ટેબલેટ */
@@ -1185,7 +1185,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-02-130';
+const VER='2026-12-02-131';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
