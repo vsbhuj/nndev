@@ -812,7 +812,7 @@ function renderAll(){
 /* ---------- સ્થળો ---------- */
 const isPl=n=>GEO[n]||S.glory[n]||S.cp.some(c=>c.n==n);
 const STOPONLY=['આડેસર','ભુજ','રાપર મંદિર'];
-function places(){const o=[],seen={};S.days.forEach((d,di)=>d.items.forEach(r=>{if(r.pl&&isPl(r.pl)&&!STOPONLY.includes(r.pl)){if(!seen[r.pl]){seen[r.pl]={n:r.pl,days:[]};o.push(seen[r.pl])}if(!seen[r.pl].days.includes(di))seen[r.pl].days.push(di)}}));S.cp.forEach(c=>{if(!seen[c.n]){seen[c.n]={n:c.n,days:[]};o.push(seen[c.n])}});EXTRA.forEach(n=>{if(!seen[n]){seen[n]={n,days:[]};o.push(seen[n])}});return S.delp?o.filter(p=>!S.delp[p.n]):o}
+function places(){const o=[],seen={};S.days.forEach((d,di)=>d.items.forEach(r=>{if(r.pl&&isPl(r.pl)&&!STOPONLY.includes(r.pl)){if(!seen[r.pl]){seen[r.pl]={n:r.pl,days:[]};o.push(seen[r.pl])}if(!seen[r.pl].days.includes(di))seen[r.pl].days.push(di)}}));S.cp.forEach(c=>{if(!seen[c.n]&&!STOPONLY.includes(c.n)){seen[c.n]={n:c.n,days:[]};o.push(seen[c.n])}});EXTRA.forEach(n=>{if(!seen[n]&&!STOPONLY.includes(n)){seen[n]={n,days:[]};o.push(seen[n])}});return S.delp?o.filter(p=>!S.delp[p.n]):o}
 function renderPlaces(){
   const P=mainPlaces();
   $('t2').innerHTML=`<div class="bar"><span>🛕</span>સ્થળો અને મહિમા<span class="cnt">${gu(P.length)}</span><button class="add" id="padd" style="margin-left:0">➕</button></div><div class="pg">${P.map(p=>`<button class="pi" data-pn="${esc(p.n)}"><span class="ci ${PHOTO[p.n]?'im':''}" ${PHOTO[p.n]?`style="background-image:url(${PHOTO[p.n]})"`:''}>${PHOTO[p.n]?'':'🛕'}</span><span><div class="nm">${esc(p.n)}</div><div class="sb">${p.days.length?'દિવસ '+p.days.map(x=>gu(x+1)).join(', '):(S.cp.some(c=>c.n==p.n)?'મારું સ્થળ':'વધારાનું સ્થળ')}</div></span><span class="ch">›</span></button>`).join('')}</div>${ADM&&Object.keys(S.delp||{}).length?`<button class="rst" data-rstp>↩️ કાઢેલાં સ્થળ પાછાં લાવો (${gu(Object.keys(S.delp).length)})</button>`:''}`;
@@ -1178,7 +1178,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-02-117';
+const VER='2026-12-02-118';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
