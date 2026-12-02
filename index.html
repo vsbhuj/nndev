@@ -1178,7 +1178,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-02-119';
+const VER='2026-12-02-120';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1210,7 +1210,7 @@ const mapUrl=n=>{const g=GEO[n]||[n,0,0];const q=pinQ(n)||QRY[n]||((g[1]||g[2])?
 /* નેપાળનાં તીર્થ: ઉત્તર ભારત લિસ્ટમાં સૌથી નીચે ફોલ્ડરમાં */
 const NEPAL=['પોખરા','જોમસોમ','મુક્તિનાથ','ગલેશ્વર મહાદેવ','ભરતજીનું તપ સ્થાન','બુટવલપુર','ગોપાલયોગીનો આશ્રમ'];
 function mahimaList(){const all=mainPlaces(),np=all.filter(p=>NEPAL.includes(p.n)),
- rows=L=>L.map((p,i)=>'<div class="rw"><span class="no">'+gu(i+1)+'.</span><button class="nm" data-p="'+esc(p.n)+'">'+esc(p.n)+'</button>'+((ADM||PIN[p.n])?'<a class="mp" target="_blank" rel="noopener" href="'+mapUrl(p.n)+'" aria-label="નકશો">📍</a>':'')+'</div>').join('');
+ rows=L=>L.map((p,i)=>'<div class="rw"><span class="no">'+gu(i+1)+'.</span><button class="nm" data-p="'+esc(p.n)+'">'+esc(p.n)+'</button>'+(ADM?'<a class="mp" target="_blank" rel="noopener" href="'+mapUrl(p.n)+'" aria-label="નકશો">📍</a>':'')+'</div>').join('');
  const ov=libSheet('🕉 તીર્થ મહિમા ('+gu(all.length)+')','<div class="pl">'+rows(all.filter(p=>!NEPAL.includes(p.n)))+'</div>'+(np.length?'<button type="button" class="sl npf" aria-expanded="false"><span>📁 નેપાળ ('+gu(np.length)+')</span><span aria-hidden="true">▼</span></button><div class="pl npl" hidden>'+rows(np)+'</div>':''));
  const f=ov.querySelector('.npf');if(f)f.onclick=()=>{const L=ov.querySelector('.npl');L.hidden=!L.hidden;f.setAttribute('aria-expanded',String(!L.hidden));f.lastChild.textContent=L.hidden?'▼':'▲';if(!L.hidden)f.scrollIntoView({block:'start',behavior:'smooth'})};
  const h=ov.querySelector('h3'),r=document.createElement('div');r.className='lhd';h.before(r);r.appendChild(h);
