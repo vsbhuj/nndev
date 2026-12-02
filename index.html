@@ -702,6 +702,7 @@ if((S.mig||0)<3){const O='ગરતગંગા',N='ગરુડ ગંગા',f
  ['glory','ph','sph','sg','sw','add','secov','pin'].forEach(m=>{const M=S[m];if(!M)return;Object.keys(M).filter(k=>k===O||k.startsWith(O+'|')).forEach(k=>{const nk=N+k.slice(O.length);if(M[nk]==null)M[nk]=M[k];else if(Array.isArray(M[nk])&&Array.isArray(M[k]))M[nk]=M[nk].concat(M[k]);delete M[k]})});
  S.mig=3;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 if((S.mig||0)<4){S.days.forEach(d=>d.items.forEach(r=>{if(r.pl==='આડેસર'&&!/🍽/.test(r.x||''))r.x='🍽 આડેસર – જમણ / વિરામ'}));S.mig=4;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
+if((S.mig||0)<5){const d=S.days[0];if(d&&!d.items.some(r=>r.pl==='સદ્ગુરુ બ્રહ્માનંદ સ્વામી')){let at=d.items.findIndex(r=>r.pl==='ખાણ ગામ');at=at>-1?at+1:d.items.findIndex(r=>r.n);if(at<0)at=d.items.length;d.items.splice(at,0,{t:'પછી',x:'સદ્ગુરુ બ્રહ્માનંદ સ્વામી',pl:'સદ્ગુરુ બ્રહ્માનંદ સ્વામી'})}S.mig=5;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 
 S.pack=S.pack||PACK.map(t=>({t,d:0}));S.rules=(!S.rules||JSON.stringify(S.rules)===JSON.stringify(OLDRULES))?RULES.slice():S.rules;S.glory=S.glory||{};S.pin=S.pin||{};S.cp=S.cp||[];S.dt=S.dt||{};S.ph=S.ph||{};S.edit=!!S.edit;S.test=!!S.test;
 const IDB={open:()=>new Promise((r,j)=>{try{const q=indexedDB.open('nndev',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j()}catch(e){j()}}),
@@ -1180,7 +1181,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-02-123';
+const VER='2026-12-02-124';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
