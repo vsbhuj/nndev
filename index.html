@@ -1167,7 +1167,7 @@ function pdfPick(){const mp=mainPlaces().map(p=>p.n),sel={},open={};
    }catch(err){ov.innerHTML='<div class="sheet"><h3>⚠️ PDF બની શકી નહીં</h3><div class="inf">ફરી પ્રયત્ન કરો. ઓછા સ્થળ પસંદ કરવાથી પણ ચાલશે.</div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';ov.onclick=ev=>{if(ev.target==ov||ev.target.closest('[data-c]'))ov.remove()};console.error(err)}}}}
 function printAll(){pdfPick()}
 function openMenu(){const ov=document.createElement('div');ov.className='ov';
- ov.innerHTML='<div class="sheet"><h3>☰ સેટિંગ</h3>'+(ADM?'<label>થીમ / કલર (ફક્ત એડમિન)</label><div class="thm">'+Object.keys(THEMES).map(k=>'<button data-th="'+k+'" class="'+((S.theme||DEF_TH)==k?'on':'')+'" style="background:'+THEMES[k].sw+'">'+k+'</button>').join('')+'</div>':'')+'<button class="sl" data-a="print">🖨 બધા સ્થળોનો મહિમા – આઉટપુટ (પ્રિન્ટ / PDF)</button><button class="sl" data-a="edit">✏️ '+(S.edit?'ફેરફાર બંધ કરો':'ફેરફાર ચાલુ કરો')+'</button><button class="sl" data-a="home">🏠 હોમ પેજ</button><button class="sl" data-a="upd">🔄 નવું વર્ઝન તપાસો / રિફ્રેશ</button><button class="sl" data-a="set">✏️ તારીખ અને નામ</button>'+'<div style="text-align:center;color:var(--mut);font-size:12px;margin-top:8px">વર્ઝન '+VER+'</div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
+ ov.innerHTML='<div class="sheet"><h3>☰ સેટિંગ</h3>'+(ADM?'<label>થીમ / કલર (ફક્ત એડમિન)</label><div class="thm">'+Object.keys(THEMES).map(k=>'<button data-th="'+k+'" class="'+((S.theme||DEF_TH)==k?'on':'')+'" style="background:'+THEMES[k].sw+'">'+k+'</button>').join('')+'</div>':'')+''+(ADM?'<button class="sl" data-a="print">🖨 બધા સ્થળોનો મહિમા – આઉટપુટ (પ્રિન્ટ / PDF)</button>':'')+'<button class="sl" data-a="edit">✏️ '+(S.edit?'ફેરફાર બંધ કરો':'ફેરફાર ચાલુ કરો')+'</button><button class="sl" data-a="home">🏠 હોમ પેજ</button><button class="sl" data-a="upd">🔄 નવું વર્ઝન તપાસો / રિફ્રેશ</button><button class="sl" data-a="set">✏️ તારીખ અને નામ</button>'+'<div style="text-align:center;color:var(--mut);font-size:12px;margin-top:8px">વર્ઝન '+VER+'</div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
  document.body.appendChild(ov);
  ov.onclick=e=>{const t=e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();return}
   if(t.dataset.th){S.theme=t.dataset.th;save();applyTheme();ov.querySelectorAll('.thm button').forEach(b=>b.classList.toggle('on',b.dataset.th==S.theme))}
@@ -1178,7 +1178,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-02-120';
+const VER='2026-12-02-121';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1214,7 +1214,7 @@ function mahimaList(){const all=mainPlaces(),np=all.filter(p=>NEPAL.includes(p.n
  const ov=libSheet('🕉 તીર્થ મહિમા ('+gu(all.length)+')','<div class="pl">'+rows(all.filter(p=>!NEPAL.includes(p.n)))+'</div>'+(np.length?'<button type="button" class="sl npf" aria-expanded="false"><span>📁 નેપાળ ('+gu(np.length)+')</span><span aria-hidden="true">▼</span></button><div class="pl npl" hidden>'+rows(np)+'</div>':''));
  const f=ov.querySelector('.npf');if(f)f.onclick=()=>{const L=ov.querySelector('.npl');L.hidden=!L.hidden;f.setAttribute('aria-expanded',String(!L.hidden));f.lastChild.textContent=L.hidden?'▼':'▲';if(!L.hidden)f.scrollIntoView({block:'start',behavior:'smooth'})};
  const h=ov.querySelector('h3'),r=document.createElement('div');r.className='lhd';h.before(r);r.appendChild(h);
- const b=document.createElement('button');b.type='button';b.className='lpdf';b.textContent='📄 PDF';b.setAttribute('aria-label','PDF બનાવો / શેર');b.onclick=()=>{ov.remove();pdfPick()};r.appendChild(b)}
+if(ADM){const b=document.createElement('button');b.type='button';b.className='lpdf';b.textContent='📄 PDF';b.setAttribute('aria-label','PDF બનાવો / શેર');b.onclick=()=>{ov.remove();pdfPick()};r.appendChild(b)}}
 $('htr').onclick=()=>{const ov=libSheet('🛕 તીર્થ','<button class="sl" data-n>🕉 ઉત્તર ભારત</button><button class="sl" disabled>🛕 દક્ષિણ ભારત યાત્રા (જલ્દી આવશે)</button>');ov.querySelector('[data-n]').onclick=()=>{ov.remove();mahimaList()}};
 showHome();
 
