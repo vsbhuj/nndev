@@ -1183,7 +1183,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-02-127';
+const VER='2026-12-02-128';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1827,16 +1827,17 @@ function xwSheet(k){if(xwMain()&&ADM)return xwAdmin(k);if(!xwPil())return;
   ov.innerHTML='<div class="sheet"><h3>🖊️ મારો અનુભવ / માહિતી</h3><div class="xwk">📍 '+esc(xwName(k))+'</div><textarea class="sgi xwt" rows="5" maxlength="3000" placeholder="કંઈ નવું જોયું, અનુભવ કે ભાવ થયો, કઈ મૂર્તિ કઈ બાજુ છે…"></textarea><p class="xwn">તમારું લખાણ તમને અને મેઇન ઍડમિનને જ દેખાશે. તે મંજૂર કરે તો તમારા નામ વગર બધાને દેખાશે.</p><button type="button" class="b1 sgb" data-send>📨 મોકલો</button><div class="xwtabs"><button type="button" data-all="0">આ સ્થળનું મારું</button><button type="button" data-all="1">મારું બધું લખેલું</button></div><div class="xwl"></div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
   const ta=ov.querySelector('textarea');ta.value=lsG(dk)||'';ta.oninput=()=>lsS(dk,ta.value||null);
   ov._draw=()=>{const d=xwData(),got=new Set((d.mine||[]).map(m=>m.client_id));
-    const L=xwQ().filter(i=>i.login===xwLogin()&&!got.has(i.client_id)).map(i=>({place:i.place,body:i.body,created_at:i.at,status:'q'})).reverse().concat(d.mine||[]).filter(m=>all||xwAt(m.place,k));
+    const L=xwQ().filter(i=>i.login===xwLogin()&&!got.has(i.client_id)).map(i=>({client_id:i.client_id,place:i.place,body:i.body,created_at:i.at,status:'q'})).reverse().concat(d.mine||[]).filter(m=>all||xwAt(m.place,k));
     ov.querySelectorAll('[data-all]').forEach(b=>b.classList.toggle('a',(b.dataset.all==='1')===all));
-    ov.querySelector('.xwl').innerHTML=L.length?L.map(m=>'<div class="xwi"><div class="m">'+(all?'📍 '+esc(xwName(m.place))+'<br>':'')+esc(xwDate(m.created_at))+' • '+(m.status==='q'?'⏳ મોકલવાનું બાકી':m.status==='approved'?'🌸 મંજૂર, બધાને દેખાય છે':'✅ મોકલાઈ ગયું')+'</div><p>'+esc(m.body)+'</p></div>').join(''):'<div class="emp">હજી કંઈ લખ્યું નથી.</div>'};
+    ov.querySelector('.xwl').innerHTML=L.length?L.map(m=>'<div class="xwi"><div class="m">'+(all?'📍 '+esc(xwName(m.place))+'<br>':'')+esc(xwDate(m.created_at))+' • '+(m.status==='q'?'⏳ મોકલવાનું બાકી':m.status==='approved'?'🌸 મંજૂર, બધાને દેખાય છે':'✅ મોકલાઈ ગયું')+'</div><p>'+esc(m.body)+'</p><div class="xwa"><button type="button" data-fix="'+esc(m.client_id||'')+'" data-fb="'+esc(m.body).replace(/"/g,'&quot;')+'" data-fs="'+m.status+'">✏️ સુધારો કરો</button></div></div>').join(''):'<div class="emp">હજી કંઈ લખ્યું નથી.</div>'};
   document.body.appendChild(ov);ov._draw();xwSync();
   ov.onclick=async e=>{e.stopPropagation();const t=e.target.closest('button')||e.target;if(t===ov||t.dataset.c!==undefined){ov.remove();return}
     if(t.dataset.all!==undefined){all=t.dataset.all==='1';ov._draw()}
+    else if(t.dataset.fix!==undefined){const fb=t.dataset.fb||'',id=t.dataset.fix;if(t.dataset.fs==='q'){xwQset(xwQ().filter(i=>i.client_id!==id));ta.value=fb;toast('લખાણ ઉપર આવ્યું, સુધારીને ફરી મોકલો')}else{ta.value='સુધારો: '+fb;toast('જરૂરી સુધારો કરીને મોકલો, તે નવા લખાણ તરીકે ઍડમિનને જશે')}lsS(dk,ta.value);ov._draw();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
     else if(t.dataset.send!==undefined){const b=ta.value.trim();if(b.length<3){toast('પહેલાં થોડું લખો');return}if(!xwPil())return;
       const item={login:xwLogin(),client_id:xwUuid(),place:k,body:b,at:new Date().toISOString()};const q=xwQ();q.push(item);xwQset(q);if(!xwQ().some(i=>i.client_id===item.client_id)){toast('સાચવી શકાયું નહીં. ફોનમાં જગ્યા ચેક કરો.',4000);return}
       ta.value='';lsS(dk,null);ov._draw();t.disabled=true;await xwSync();t.disabled=false;
-      toast(xwQ().some(i=>i.client_id===item.client_id)?'ફોનમાં સાચવ્યું ⏳ ઇન્ટરનેટ આવે ત્યારે ઍપ ખોલશો એટલે મોકલાશે':'મોકલાઈ ગયું 🙏',4000);ov._draw()}}}
+      toast(xwQ().some(i=>i.client_id===item.client_id)?'ફોનમાં સાચવ્યું ⏳ ઇન્ટરનેટ આવે ત્યારે ઍપ ખોલશો એટલે મોકલાશે':'મોકલાઈ ગયું 🙏',4000);ov.remove()}}}
 function xwKeys(){const o=[],t=document.createElement('template');places().forEach(p=>{o.push(p.n);t.innerHTML=glHtml(glFull(p.n),p.n);t.content.querySelectorAll('[data-mh]').forEach(e=>o.push(e.dataset.mh))});return [...new Set(o)]}
 function xwAdmin(k){const ov=document.createElement('div');ov.className='ov xws';let all=!k;
   ov.innerHTML='<div class="sheet"><h3>🖊️ યાત્રાળુઓનું લખેલું</h3>'+(k?'<div class="xwk">📍 '+esc(xwName(k))+'</div><div class="xwtabs"><button type="button" data-all="0">આ સ્થળ</button><button type="button" data-all="1">બધાં નવાં</button></div>':'')+'<div class="xwl"></div>'+(k?'<textarea class="sgi xwt" rows="3" maxlength="3000" placeholder="હું પણ આ સ્થળ વિશે લખું…"></textarea><button type="button" class="b1 sgb" data-mine>➕ ઉમેરો</button>':'')+'<div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
