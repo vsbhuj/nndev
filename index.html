@@ -338,6 +338,15 @@ body.lt .wc{background:linear-gradient(90deg,#f7e2b4,#f3d391 50%,#f7e2b4);border
 .ntc .h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}.ntc .h span{flex:1}
 .ntc .d{font-size:11.5px;color:var(--mut);margin-top:2px}.ntc p{margin:6px 0 0;font-size:14px;line-height:1.6;white-space:pre-line}
 .ntc.imp{border-left-color:#e0463c}
+nav button .ic{position:relative}#nbn{position:absolute;top:-4px;right:-10px;min-width:17px;height:17px;border-radius:9px;background:#e0463c;color:#fff;font:800 10.5px/17px sans-serif;font-style:normal;padding:0 4px;display:none}#nbn.on{display:block}
+body.lt nav button[data-msg] .ic{font-size:24px;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.ntt{display:flex;gap:5px;margin:2px 0 10px}.ntt button{flex:1;position:relative;font:inherit;font-size:12.5px;font-weight:800;line-height:1.25;min-height:44px;padding:6px 3px;border-radius:12px;border:1.5px solid var(--gold);background:transparent;color:inherit;cursor:pointer}.ntt button.on{background:var(--gold);color:#2a0f40}
+.ntt i{position:absolute;top:-7px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e0463c;color:#fff;font:800 11px/18px sans-serif;font-style:normal;padding:0 4px}
+.ov.nts .hmx,.ov.nts .pmx{display:none}.ov.nts[data-tab="2"] .hmx,.ov.nts[data-tab="2"] .pmx{display:block}.ov.nts[data-tab="2"] .nls,.ov.nts[data-tab="2"] [data-na],.ov.nts[data-tab="2"] .npx{display:none}
+.ntc.me{border-left-color:#2a9d6e;margin-left:34px}.ntc .to{font-size:12px;font-weight:700;color:var(--mut);margin-top:4px}
+.pmx textarea{width:100%;box-sizing:border-box;min-height:84px;border:1.5px solid var(--bd);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:#35164f;margin:4px 0 6px}
+.pkl{max-height:46vh;overflow:auto;margin:6px 0}.pkq{display:flex!important;align-items:center;gap:10px;padding:9px 6px;margin:0!important;border-bottom:1px solid var(--bd);font-size:15px}.pkq input{width:22px;height:22px;flex:none;margin:0}.pkq small{color:var(--mut);font-size:12px;margin-left:auto}
+
 body.lt .bell{right:56px;top:6px;width:40px;height:40px;border:0;background:url(th/i-bell.webp) center/contain no-repeat}
 body.lt .bell:before{content:''}
 body.lt .ntc{background:#fff;border:1.5px solid #e2b968;border-left:5px solid #D6A658;color:#35164F;box-shadow:0 3px 8px rgba(87,50,118,.12)}
@@ -611,6 +620,7 @@ body.en .pi .nm{font-size:13.5px;overflow-wrap:anywhere;min-width:0}
   <button data-t="1"><span class="ic">📋</span>બધા દિવસ</button>
   <button data-t="2"><span class="ic">🛕</span>સ્થળો</button>
   <button data-t="3"><span class="ic">👥</span>ઍડમિન</button>
+  <button type="button" data-msg><span class="ic">✉️<i id="nbn"></i></span>સંદેશ</button>
   <button data-t="4"><span class="ic">☰</span>વધુ</button>
 </nav>
 <div id="home"><div class="ht"><img src="icon-192.png" alt=""><h1>નરનારાયણ દેવ યાત્રા</h1><p>તીર્થયાત્રાની માહિતી • મહિમા • ફોટા</p><div class="hst" id="hst"></div></div>
@@ -1051,6 +1061,7 @@ function render(){if(sel>=nDays())sel=0;renderDay();renderAll();renderPlaces();r
 function init(){const t=todayIdx();sel=t>=0?t:0;render()}
 document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s);let x;
+  if((x=g('nav button'))&&x.dataset.msg!==undefined){noteOpen();return}
   if(x=g('nav button')){sub=null;show(+x.dataset.t);renderMore();return}
   if(g('[data-help]')){helpSheet();return}
   if(g('[data-dayadd]')){if(!confirm('નવો દિવસ ઉમેરવો છે? (દિવસ '+gu(S.days.length+1)+')'))return;S.days.push({items:[{t:'રાત્રે',x:'રાત્રિ રોકાણ',n:1}],night:''});try{const e=dayDate(S.days.length-1);S.end=e.toISOString().slice(0,10)}catch(_){}save();sel=S.days.length-1;render();toast('દિવસ '+gu(S.days.length)+' ઉમેર્યો');return}
@@ -1197,7 +1208,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-143';
+const VER='2026-12-03-144';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1286,10 +1297,10 @@ const HMQ='nndev-hmq';let hmFl=false;
 async function hmSendOne(x){try{return (await fetch(SB_URL+'/rest/v1/help_messages',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)})).ok}catch(e){return false}}
 async function hmFlush(){if(hmFl)return 0;hmFl=true;let n=0;try{for(;;){const q=lsJ(HMQ,[]);if(!q.length)break;if(!await hmSendOne(q[0]))break;const r=lsJ(HMQ,[]);r.shift();lsS(HMQ,r.length?JSON.stringify(r):null);n++}}finally{hmFl=false}return n}
 setTimeout(hmFlush,3000);window.addEventListener('online',hmFlush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hmFlush()});setInterval(()=>{if(!document.hidden)hmFlush()},90000);
-async function hmLoad(){if(!ADM||!alSes()){bellUp();return 0}try{if(!await alRole()){alRevoke();ADM=false;document.body.classList.add('vw');document.querySelectorAll('.ov').forEach(o=>o.remove());sub=null;render();showHome();toast('તમારો ઍડમિન હક બંધ છે');bellUp();return -1}HM=await alApi('help_messages?select=id,name,phone,body,created_at&done=is.false&order=created_at.desc&limit=100');bellUp();return 1}catch(e){bellUp();return -1}}
-function hmDraw(box,r){if(!box.isConnected)return;if(r===1){admSeen();bellUp()}box.innerHTML='<div class="sgl">💬 યાત્રાળુના સંદેશ ('+gu(HM.length)+')</div>'+(r===0?'<div class="vsub">સંદેશ જોવા ઍડમિન લોગિન કરો.</div>':r<0?'<div class="vsub">નવા સંદેશ ન આવ્યા. ઇન્ટરનેટ ચેક કરો.</div>':'')+HM.map(m=>{const t=String(m.phone||'').replace(/[^+0-9]/g,'');return '<div class="ntc"><div class="h"><span>🙏 '+esc(m.name)+'</span></div><div class="d">'+esc(new Date(m.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div><p>'+esc(m.body)+'</p>'+(t?yAct(t):'')+'<button class="ycb hmd" type="button" data-hmok="'+esc(m.id)+'">✓ થઈ ગયું</button></div>'}).join('')+(r===1&&!HM.length?'<div class="vsub">કોઈ નવો સંદેશ નથી.</div>':'')}
-function hmBind(ov){if(!ADM)return;const sh=ov.querySelector('.sheet'),box=document.createElement('div');box.className='hmx';sh.insertBefore(box,sh.querySelector('h3').nextSibling);hmDraw(box,alSes()?2:0);hmLoad().then(r=>hmDraw(box,r));
-  box.onclick=async e=>{const b=e.target.closest('[data-hmok]');if(!b)return;e.stopPropagation();b.disabled=true;try{const r=await alApi('help_messages?id=eq.'+encodeURIComponent(b.dataset.hmok),{method:'PATCH',body:{done:true}});if(!r||!r.length)throw new Error('none');HM=HM.filter(m=>m.id!=b.dataset.hmok);bellUp();hmDraw(box,1)}catch(x){b.disabled=false;toast('કામ ન થયું, ફરી પ્રયત્ન કરો')}}}
+async function hmLoad(){if(!ADM||!alSes()){bellUp();return 0}try{if(!await alRole()){alRevoke();ADM=false;document.body.classList.add('vw');document.querySelectorAll('.ov').forEach(o=>o.remove());sub=null;render();showHome();toast('તમારો ઍડમિન હક બંધ છે');bellUp();return -1}HM=await alApi('help_messages?select=id,name,phone,body,created_at,pilgrim_id&done=is.false&order=created_at.desc&limit=100');bellUp();return 1}catch(e){bellUp();return -1}}
+function hmDraw(box,r){if(!box.isConnected)return;if(r===1){admSeen();bellUp()}box.innerHTML='<div class="sgl">💬 યાત્રાળુના સંદેશ ('+gu(HM.length)+')</div>'+(r===0?'<div class="vsub">સંદેશ જોવા ઍડમિન લોગિન કરો.</div>':r<0?'<div class="vsub">નવા સંદેશ ન આવ્યા. ઇન્ટરનેટ ચેક કરો.</div>':'')+HM.map(m=>{const t=String(m.phone||'').replace(/[^+0-9]/g,'');return '<div class="ntc"><div class="h"><span>🙏 '+esc(m.name)+'</span></div><div class="d">'+esc(new Date(m.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div><p>'+esc(m.body)+'</p>'+(t?yAct(t):'')+(m.pilgrim_id?'<button class="ycb hmd" type="button" data-hmre="'+esc(m.id)+'">↩️ જવાબ આપો</button>':'')+'<button class="ycb hmd" type="button" data-hmok="'+esc(m.id)+'">✓ થઈ ગયું</button></div>'}).join('')+(r===1&&!HM.length?'<div class="vsub">કોઈ નવો સંદેશ નથી.</div>':'')}
+function hmBind(ov){if(!ADM)return;const sh=ov.querySelector('.sheet'),box=document.createElement('div');box.className='hmx';sh.insertBefore(box,sh.querySelector('.nls'));hmDraw(box,alSes()?2:0);hmLoad().then(r=>{hmDraw(box,r);ntTabs(ov)});
+  box.onclick=async e=>{const rb=e.target.closest('[data-hmre]');if(rb){e.stopPropagation();const m=HM.find(x=>x.id==rb.dataset.hmre);if(m&&m.pilgrim_id){ov.remove();noteEdit(null,{t:'આયોજક તરફથી જવાબ',d:'',b:'',imp:'સામાન્ય',to:'પસંદ કરેલા યાત્રાળુ',ids:[m.pilgrim_id],fixed:1})}return}const b=e.target.closest('[data-hmok]');if(!b)return;e.stopPropagation();b.disabled=true;try{const r=await alApi('help_messages?id=eq.'+encodeURIComponent(b.dataset.hmok),{method:'PATCH',body:{done:true}});if(!r||!r.length)throw new Error('none');HM=HM.filter(m=>m.id!=b.dataset.hmok);bellUp();hmDraw(box,1)}catch(x){b.disabled=false;toast('કામ ન થયું, ફરી પ્રયત્ન કરો')}}}
 setInterval(()=>{if(ADM&&!document.hidden)hmLoad()},60000);document.addEventListener('visibilitychange',()=>{if(ADM&&!document.hidden)hmLoad()});
 /* ---------- યાત્રામાં પ્રવેશ: ઍડમિન કે યાત્રાળુ ---------- */
 const YTK='nndev-yt';
@@ -1751,43 +1762,82 @@ const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v
 const lsJ=(k,d)=>{try{return JSON.parse(lsG(k))||d}catch(e){return d}};
 function ntWho(){if(alSes())return 'a:'+alUid();const y=ytMem||ytSes();return y&&y.token&&!y.off?'p:'+y.token.slice(0,12):''}
 function ntList(){const c=lsJ(NTK,null),w=ntWho();return w&&c&&c.who===w?c.list:[]}
+let SENTTMP=null;
 async function ntLoad(){const who=ntWho();if(!who){lsS(NTK,null);ntDraw();return 0}
-  try{let L;if(who[0]=='a')L=await alApi('notes?select=id,title,when_text,body,important,created_at&order=created_at.desc&limit=100');
+  try{let L;if(who[0]=='a')L=await alApi('notes?select=id,title,when_text,body,important,created_at,to_ids&order=created_at.desc&limit=100');
     else{const r=await fetch(SB_URL+'/rest/v1/rpc/pilgrim_notices',{method:'POST',cache:'no-store',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:(ytMem||ytSes()).token})});if(!r.ok)return -1;const j=await r.json();
-      if(j.state!=='ok'){lsS(NTK,null);ntDraw();ytWatch();return 2}L=j.notes}
-    if(ntWho()!==who||!Array.isArray(L))return 0;lsS(NTK,JSON.stringify({who,list:L}));ntDraw();return 1}catch(e){return -1}}
+      if(j.state!=='ok'){lsS(NTK,null);ntDraw();ytWatch();return 2}L=j.notes;SENTTMP=j.sent||[]}
+    if(ntWho()!==who||!Array.isArray(L))return 0;if(who[0]=='a')L.forEach(n=>n.mine=Array.isArray(n.to_ids));lsS(NTK,JSON.stringify({who,list:L,sent:who[0]=='a'?[]:(SENTTMP||[])}));ntDraw();return 1}catch(e){return -1}}
 const HSK='nndev-adseen';
 function admItems(){return ADM?HM.map(m=>'h'+m.id).concat(xwMain()?(xwData().rows||[]).filter(r=>r.status==='new').map(r=>'x'+r.id):[]):[]}
 function admSeen(){const L=admItems();if(L.length)lsS(HSK,JSON.stringify([...new Set(L.concat(lsJ(HSK,[])))].slice(0,400)))}
-function bellUp(){const s=new Set(lsJ(NSK,[])),hs=new Set(lsJ(HSK,[])),c=ntList().filter(n=>!s.has(n.id)).length+admItems().filter(i=>!hs.has(i)).length,b=$('bn');if(b){b.textContent=gu(c);b.classList.toggle('on',c>0)}}
+function bellUp(){const s=new Set(lsJ(NSK,[])),hs=new Set(lsJ(HSK,[])),c=ntList().filter(n=>!s.has(n.id)).length+admItems().filter(i=>!hs.has(i)).length,b=$('bn'),nb=$('nbn');if(nb){nb.textContent=gu(c);nb.classList.toggle('on',c>0)}if(b){b.textContent=gu(c);b.classList.toggle('on',c>0)}}
 function ntSeen(){admSeen();const L=ntList();if(L.length)lsS(NSK,JSON.stringify([...new Set(L.map(n=>n.id).concat(lsJ(NSK,[])))].slice(0,300)))}
 const ntOld=()=>ADM?(S.notes||[]).filter(n=>!n.demo&&n.t):[];
 let NSNAP=null;
-function ntGrp(L,card){const sn=NSNAP||new Set(lsJ(NSK,[])),dk=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(),now=new Date(),yd=new Date(now.getTime()-864e5);let last='',h='';
+function ntGrp(L,card,nonew){const sn=nonew?{has:()=>true}:NSNAP||new Set(lsJ(NSK,[])),dk=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(),now=new Date(),yd=new Date(now.getTime()-864e5);let last='',h='';
   L.forEach(n=>{const d=new Date(n.created_at),k=dk(d);if(k!==last){last=k;h+='<div class="ndh">'+(k===dk(now)?'આજે':k===dk(yd)?'ગઈકાલે':esc(d.toLocaleDateString('gu-IN',{day:'numeric',month:'long',year:'numeric'})))+'</div>'}
     h+=(sn.has(n.id)?'':'<div class="nnw">● નવી</div>')+card(n)});return h}
-function ntDraw(r){const box=document.querySelector('.ov.nts .nls');if(box){const L=ntList(),old=ntOld();
+const ntSent=()=>{const c=lsJ(NTK,null),w=ntWho();return w&&c&&c.who===w&&Array.isArray(c.sent)?c.sent:[]};
+function ntRecip(n){const ids=Array.isArray(n.to_ids)?n.to_ids:[],nm=ids.map(i=>{const y=S.yat.find(o=>o.sid===i);return y?y.n:''}).filter(Boolean);return '<div class="to">👥 '+gu(ids.length)+' યાત્રાળુને'+(nm.length?': '+esc(nm.slice(0,3).join(', '))+(nm.length>3?' +'+gu(nm.length-3):''):'')+'</div>'}
+function ntTabs(ov){const sn=NSNAP||new Set(lsJ(NSK,[])),L=ntList(),c0=L.filter(n=>!n.mine&&!sn.has(n.id)).length,c1=L.filter(n=>n.mine&&!sn.has(n.id)).length,c2=ADM?HM.length:0,b=ov.querySelectorAll('.ntt button'),cs=[c0,c1,c2];
+  b.forEach((x,i)=>{x.classList.toggle('on',(ov.dataset.tab||'0')==i);let e=x.querySelector('i');if(cs[i]){if(!e){e=document.createElement('i');x.appendChild(e)}e.textContent=gu(cs[i])}else if(e)e.remove()})}
+function ntDraw(r){const ov=document.querySelector('.ov.nts'),box=ov&&ov.querySelector('.nls');if(box){const tb=+(ov.dataset.tab||0),L=ntList().filter(n=>tb==1?n.mine:!n.mine),old=tb==0?ntOld():[];
     if(r!==undefined)box.dataset.r=r;const st=+box.dataset.r||0;
-    box.innerHTML=!ntWho()?'<div class="emp">સૂચના જોવા યાત્રામાં લોગિન કરો.</div>':(st<0?'<div class="vsub">નવી સૂચના ન આવી. ઇન્ટરનેટ ચેક કરો.</div>':'')+ntGrp(L,n=>'<div class="ntc '+(n.important?'imp':'')+'"><div class="h"><span>'+(n.important?'⚠️ ':'📢 ')+esc(n.title)+'</span>'+(ADM?'<button class="ib" data-ne="'+esc(n.id)+'" aria-label="ફેરફાર">✏️</button>':'')+'</div>'+(n.when_text?'<div class="d">'+esc(n.when_text)+'</div>':'')+(n.body?'<p>'+esc(n.body)+'</p>':'')+'<div class="d">'+esc(new Date(n.created_at).toLocaleTimeString('gu-IN',{hour:'numeric',minute:'2-digit'}))+'</div></div>')+(!L.length?'<div class="emp">'+(st?'હજી કોઈ સૂચના નથી.':'સૂચના લાવી રહ્યા છીએ…')+'</div>':'')+(old.length?'<div class="sgl">ફક્ત આ ફોનમાં રહેલી જૂની સૂચના</div>'+old.map((n,i)=>'<div class="ntc"><div class="h"><span>'+esc(n.t)+'</span><button class="ib" data-no="'+i+'">📤 મોકલો</button></div>'+(n.b?'<p>'+esc(n.b)+'</p>':'')+'</div>').join(''):'');
-    ntSeen()}bellUp()}
-function noteOpen(){document.querySelectorAll('.ov.nts').forEach(o=>o.remove());NSNAP=new Set(lsJ(NSK,[]));const ov=document.createElement('div');ov.className='ov nts';
-  ov.innerHTML='<div class="sheet"><h3>🔔 સૂચનાઓ</h3><div class="npx"></div>'+(ADM?'<button class="b1" data-na style="width:100%;margin-bottom:10px;border:0;border-radius:14px;padding:11px;font-weight:800">➕ નવી સૂચના</button>':'')+'<div class="nls"></div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
-  document.body.appendChild(ov);hmBind(ov);xwBell(ov);if(ADM)xwLoad();ntDraw(0);pushDraw();ntLoad().then(r=>ntDraw(r<0?-1:1));
+    box.innerHTML=!ntWho()?'<div class="emp">સૂચના જોવા યાત્રામાં લોગિન કરો.</div>':(st<0?'<div class="vsub">નવી સૂચના ન આવી. ઇન્ટરનેટ ચેક કરો.</div>':'')+ntGrp(L,n=>'<div class="ntc '+(n.important?'imp':'')+'"><div class="h"><span>'+(n.important?'⚠️ ':n.mine?'✉️ ':'📢 ')+esc(n.title)+'</span>'+(ADM?'<button class="ib" data-ne="'+esc(n.id)+'" aria-label="ફેરફાર">✏️</button>':'')+'</div>'+(n.when_text?'<div class="d">'+esc(n.when_text)+'</div>':'')+(n.body?'<p>'+esc(n.body)+'</p>':'')+(ADM&&n.mine?ntRecip(n):'')+'<div class="d">'+esc(new Date(n.created_at).toLocaleTimeString('gu-IN',{hour:'numeric',minute:'2-digit'}))+'</div></div>')+(!L.length?'<div class="emp">'+(st?(tb==1?(ADM?'પસંદ કરેલાને મોકલેલો કોઈ સંદેશ નથી.':'તમારા માટે હજી કોઈ સંદેશ નથી.'):'હજી કોઈ સૂચના નથી.'):'સૂચના લાવી રહ્યા છીએ…')+'</div>':'')+(old.length?'<div class="sgl">ફક્ત આ ફોનમાં રહેલી જૂની સૂચના</div>'+old.map((n,i)=>'<div class="ntc"><div class="h"><span>'+esc(n.t)+'</span><button class="ib" data-no="'+i+'">📤 મોકલો</button></div>'+(n.b?'<p>'+esc(n.b)+'</p>':'')+'</div>').join(''):'');
+    ntTabs(ov);pmDraw(ov);ntSeen()}bellUp()}
+/* ---------- યાત્રાળુ → આયોજક સંદેશ (ઑફલાઇન સાચવણી સાથે) ---------- */
+const PMQ='nndev-pmq';let pmFl=false;
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c=='x'?r:r&3|8).toString(16)});
+async function pmFlush(){if(pmFl)return 0;const y=ytMem||ytSes();if(!y||!y.token||y.off)return 0;pmFl=true;let n=0;
+  try{for(;;){const q=lsJ(PMQ,[]);if(!q.length)break;let v;try{const r=await fetch(SB_URL+'/rest/v1/rpc/pilgrim_send_help',{method:'POST',cache:'no-store',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:y.token,p_client:q[0].c,p_body:q[0].b})});if(!r.ok)break;v=await r.json()}catch(e){break}
+    if(v==='limit'||v==='off'||v==='removed')break;const r2=lsJ(PMQ,[]);r2.shift();lsS(PMQ,r2.length?JSON.stringify(r2):null);n++}}
+  finally{pmFl=false}if(n){await ntLoad()}return n}
+setTimeout(pmFlush,3500);window.addEventListener('online',pmFlush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pmFlush()});setInterval(()=>{if(!document.hidden)pmFlush()},90000);
+function pmDraw(ov){const box=ov.querySelector('.pmx');if(!box||ADM)return;const l=box.querySelector('.pml');if(!l)return;
+  const q=lsJ(PMQ,[]).map(i=>({id:i.c,created_at:i.t,body:i.b,wait:1})),qs=new Set(q.map(i=>i.id)),L=q.concat(ntSent().filter(i=>!qs.has(i.client_id)).map(i=>({id:i.client_id,created_at:i.created_at,body:i.body}))).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  l.innerHTML=L.length?'<div class="sgl">તમે મોકલેલા સંદેશ</div>'+ntGrp(L,n=>'<div class="ntc me"><p>'+esc(n.body)+'</p><div class="d">'+esc(new Date(n.created_at).toLocaleTimeString('gu-IN',{hour:'numeric',minute:'2-digit'}))+(n.wait?' · ⏳ મોકલવાનું બાકી (ઇન્ટરનેટ આવતાં જશે)':' · ✓ આયોજકને પહોંચ્યો')+'</div></div>',1):''}
+function pmBuild(ov){if(ADM)return;const sh=ov.querySelector('.sheet'),box=document.createElement('div');box.className='pmx';
+  box.innerHTML=ntWho()?'<div class="sgl">✍️ આયોજક (એડમીન)ને સંદેશ</div><textarea maxlength="1000" placeholder="અહીં લખો…" aria-label="સંદેશ"></textarea><div class="ale" aria-live="polite"></div><button class="b1 sgb" type="button" data-pms>📨 મોકલો</button><div class="pml"></div>':'<div class="emp">એડમીનને સંદેશ મોકલવા યાત્રામાં લોગિન કરો.</div><button class="b1 sgb" type="button" data-pmh>💬 લોગિન વગર સંદેશ મોકલો</button>';
+  sh.insertBefore(box,sh.querySelector('.btns'));
+  box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+    if(b.dataset.pmh!==undefined){ov.remove();helpMsg('');return}
+    if(b.dataset.pms!==undefined){const ta=box.querySelector('textarea'),er=box.querySelector('.ale'),t=ta.value.trim();if(t.length<3){er.textContent='સંદેશ લખો.';return}er.textContent='';
+      const q=lsJ(PMQ,[]);q.push({c:uuid(),b:t,t:new Date().toISOString()});lsS(PMQ,JSON.stringify(q));ta.value='';pmDraw(ov);toast('સંદેશ સાચવ્યો ✅',1500);await pmFlush();pmDraw(ov)}}}
+function noteOpen(tb){document.querySelectorAll('.ov.nts').forEach(o=>o.remove());NSNAP=new Set(lsJ(NSK,[]));const ov=document.createElement('div');ov.className='ov nts';ov.dataset.tab=String(tb||0);
+  ov.innerHTML='<div class="sheet"><h3>✉️ સંદેશ બોક્સ</h3><div class="ntt"><button type="button" data-tb="0">📢 બધા માટે</button><button type="button" data-tb="1">'+(ADM?'✉️ પસંદ કરેલાને':'✉️ મારા માટે')+'</button><button type="button" data-tb="2">'+(ADM?'📥 યાત્રાળુના':'✍️ એડમીનને')+'</button></div><div class="npx"></div>'+(ADM?'<button class="b1" data-na style="width:100%;margin-bottom:10px;border:0;border-radius:14px;padding:11px;font-weight:800">➕ નવી સૂચના</button>':'')+'<div class="nls"></div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
+  document.body.appendChild(ov);pmBuild(ov);hmBind(ov);xwBell(ov);if(ADM)xwLoad();ntDraw(0);pushDraw();ntLoad().then(r=>ntDraw(r<0?-1:1));
   ov.onclick=e=>{const t=e.target.closest('button')||e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();return}
+    if(t.dataset.tb!==undefined){ov.dataset.tab=t.dataset.tb;ntDraw();sh2(ov);return}
     if(t.dataset.na!==undefined){ov.remove();noteEdit(null)}else if(t.dataset.ne){const n=ntList().find(x=>x.id===t.dataset.ne);if(n){ov.remove();noteEdit(n)}}
     else if(t.dataset.no!==undefined){const o=ntOld()[+t.dataset.no];if(o){ov.remove();noteEdit(null,{t:o.t,d:o.d||'',b:o.b||'',imp:o.imp?'મહત્ત્વની':'સામાન્ય'},o)}}
     else if(t.dataset.pon!==undefined){t.disabled=true;pushOn()}else if(t.dataset.poff!==undefined){t.disabled=true;pushOff()}}}
+function pickPil(cur,cb){const L=S.yat.filter(y=>y.sid&&y.s!=='રદ');
+  if(!L.length){toast('યાત્રાળુની યાદી હજી આવી નથી. "ઍડમિન" ટેબમાં યાદી લાવો.',4000);cb(null);return}
+  const ov=document.createElement('div'),sel=new Set(cur||[]);ov.className='ov pk';
+  ov.innerHTML='<div class="sheet"><h3>👥 કોને મોકલવું?</h3><input class="sgi" type="search" placeholder="નામ કે નંબર શોધો" aria-label="શોધો"><div class="btns" style="margin:8px 0"><button class="b2" data-all type="button">બધા</button><button class="b2" data-none type="button">કોઈ નહીં</button></div><div class="pkl"></div><div class="btns"><button class="b1" data-ok type="button"></button><button class="b2" data-c type="button">પાછા</button></div></div>';
+  document.body.appendChild(ov);const lst=ov.querySelector('.pkl'),q=ov.querySelector('input'),ok=ov.querySelector('[data-ok]');
+  const draw=()=>{const f=q.value.trim().toLowerCase(),R=L.filter(y=>!f||(y.n+' '+(y.p||'')).toLowerCase().includes(f));lst.innerHTML=R.map(y=>'<label class="pkq"><input type="checkbox" data-id="'+esc(y.sid)+'"'+(sel.has(y.sid)?' checked':'')+'><span>'+esc(y.n)+'</span><small>'+esc(y.p||'')+'</small></label>').join('')||'<div class="emp">કોઈ મળ્યું નહીં</div>';ok.textContent='✓ મોકલો ('+gu(sel.size)+' યાત્રાળુ)'};
+  draw();q.oninput=draw;
+  ov.onclick=e=>{const t=e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();cb(null);return}
+    if(t.dataset.id!==undefined&&t.matches('input')){t.checked?sel.add(t.dataset.id):sel.delete(t.dataset.id);ok.textContent='✓ મોકલો ('+gu(sel.size)+' યાત્રાળુ)';return}
+    if(t.dataset.all!==undefined){L.forEach(y=>sel.add(y.sid));draw()}else if(t.dataset.none!==undefined){sel.clear();draw()}
+    else if(t.dataset.ok!==undefined){if(!sel.size){toast('ઓછામાં ઓછા એક યાત્રાળુ પસંદ કરો');return}ov.remove();cb([...sel])}}}
+function sh2(ov){const m=ov.querySelector('.sheet');if(m)m.scrollTop=0}
 function noteEdit(n,draft,old){if(!ADM)return;const v0=draft||(n?{t:n.title,d:n.when_text,b:n.body,imp:n.important?'મહત્ત્વની':'સામાન્ય'}:{t:'',d:'',b:'',imp:'સામાન્ય'});
-  modal({title:n?'સૂચના ફેરફાર':'નવી સૂચના',info:'<p style="font-size:12.5px;opacity:.8;margin:0 0 4px">આ સૂચના પ્રવેશવાળા બધા યાત્રાળુ અને ઍડમિનને દેખાશે.</p>',fields:[{k:'t',l:'શીર્ષક',v:v0.t},{k:'d',l:'તારીખ / સમય',v:v0.d},{k:'b',l:'વિગત',t:'area',v:v0.b},{k:'imp',l:'પ્રકાર',t:'select',o:['સામાન્ય','મહત્ત્વની'],v:v0.imp}],
+  const ids0=(draft&&draft.ids)||null,toAll='બધા યાત્રાળુ',toSel='પસંદ કરેલા યાત્રાળુ',tgt=n&&Array.isArray(n.to_ids);
+  modal({title:n?(tgt?'સંદેશ ફેરફાર':'સૂચના ફેરફાર'):'નવી સૂચના',info:'<p style="font-size:12.5px;opacity:.8;margin:0 0 4px">'+(tgt?'આ સંદેશ ફક્ત પસંદ કરેલા યાત્રાળુને દેખાય છે.':'બધાને મોકલો તો પ્રવેશવાળા બધા યાત્રાળુ અને ઍડમિનને દેખાશે. પસંદ કરેલાને મોકલો તો ફક્ત એ યાત્રાળુને.')+'</p>',fields:[{k:'t',l:'શીર્ષક',v:v0.t},{k:'d',l:'તારીખ / સમય',v:v0.d},{k:'b',l:'વિગત',t:'area',v:v0.b},{k:'imp',l:'પ્રકાર',t:'select',o:['સામાન્ય','મહત્ત્વની'],v:v0.imp}].concat(n?[]:[{k:'to',l:'કોને મોકલવું',t:'select',o:[toAll,toSel],v:(draft&&draft.to)||toAll}]),
     save:async v=>{const x={title:v.t.trim(),when_text:v.d.trim(),body:v.b.trim(),important:v.imp==='મહત્ત્વની'};
       const bad=!x.title?'શીર્ષક લખો':x.title.length>120?'શીર્ષક ટૂંકું કરો':x.when_text.length>80?'તારીખ / સમય ટૂંકું કરો':x.body.length>2000?'વિગત 2000 અક્ષરથી ઓછી રાખો':navigator.onLine===false?'ઇન્ટરનેટ નથી. સૂચના મોકલવા ઇન્ટરનેટ જોઈએ.':'';
       if(bad){toast(bad,3000);noteEdit(n,v,old);return}
-      let row;try{const r=await alApi(n?'notes?id=eq.'+encodeURIComponent(n.id):'notes',{method:n?'PATCH':'POST',body:x});row=r&&r[0];if(!row)throw new Error('none')}
-      catch(e){if(e.status===401){toast('ફરી લોગિન કરો',3000)}else toast('સાચવાયું નહીં. સૂચનાની યાદી જોઈને ફરી પ્રયત્ન કરો.',4000);noteEdit(n,v,old);return}
+      const fin=async ids=>{if(ids)x.to_ids=ids;let row;try{const r=await alApi(n?'notes?id=eq.'+encodeURIComponent(n.id):'notes',{method:n?'PATCH':'POST',body:x});row=r&&r[0];if(!row)throw new Error('none')}
+      catch(e){if(e.status===401){toast('ફરી લોગિન કરો',3000)}else toast('સાચવાયું નહીં. સૂચનાની યાદી જોઈને ફરી પ્રયત્ન કરો.',4000);noteEdit(n,Object.assign({},v,{ids}),old);return}
       if(old){S.notes=S.notes.filter(o=>o!==old);save()}
       await ntLoad();ntSeen();bellUp();
       if(!n||confirm('સૂચના સાચવાઈ ✅\nઆ ફેરફારનું નોટિફિકેશન ફરી બધાના ફોનમાં મોકલવું છે?')){toast('નોટિફિકેશન મોકલી રહ્યા છીએ…');await ntSend(row.id)}else toast('સૂચના સાચવાઈ ✅');
-      noteOpen()},
+      noteOpen(ids||tgt?1:0)};
+      if(!n&&v.to===toSel){pickPil(ids0||[],ids=>{if(!ids){noteEdit(n,Object.assign({},v,{ids:ids0}),old);return}fin(ids)});return}
+      await fin(null)},
     del:n?async()=>{if(!confirm('આ સૂચના બધાના ફોનમાંથી કાઢી નાખવી છે?')){noteOpen();return}
       try{const r=await alApi('notes?id=eq.'+encodeURIComponent(n.id),{method:'DELETE'});if(!r||!r.length)throw new Error('none');await ntLoad();toast('સૂચના કાઢી નાખી')}catch(e){toast('કાઢી ન શકાઈ. ઇન્ટરનેટ ચેક કરો.',3000)}noteOpen()}:null})}
 const pushCall=(body,jwt)=>fetch(SB_URL+'/functions/v1/push',{method:'POST',cache:'no-store',headers:Object.assign({apikey:SB_KEY,'Content-Type':'application/json'},jwt?{Authorization:'Bearer '+jwt}:{}),body:JSON.stringify(body)});
