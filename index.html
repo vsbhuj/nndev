@@ -1196,7 +1196,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-140';
+const VER='2026-12-03-141';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1821,7 +1821,9 @@ const xwAt=(p,k)=>p===k||(k.indexOf('|')<0&&p.startsWith(k+'|'));
 const xwName=k=>k.split('|').join(' › ');
 const xwDate=s=>new Date(s).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'});
 const xwNew=k=>xwMain()?(xwData().rows||[]).filter(r=>r.status==='new'&&(!k||xwAt(r.place,k))).length:0;
-const xwBtnIn=k=>{if(ADM&&xwMain()){const c=xwNew(k);return '<button class="x xwp" type="button" data-xw="'+esc(k)+'" aria-label="યાત્રાળુઓનું લખેલું">🖊️'+(c?'<small>'+gu(c)+'</small>':'')+'</button>'}
+const xwUn=k=>{const hs=new Set(lsJ(HSK,[]));return xwMain()?(xwData().rows||[]).filter(r=>r.status==='new'&&xwAt(r.place,k)&&!hs.has('x'+r.id)).length:0};
+const xwMark=L=>{const a=L.filter(r=>r.status==='new').map(r=>'x'+r.id);if(a.length){lsS(HSK,JSON.stringify([...new Set(a.concat(lsJ(HSK,[])))].slice(0,400)));setTimeout(()=>{xwPaint();bellUp()},0)}};
+const xwBtnIn=k=>{if(ADM&&xwMain()){const c=xwUn(k);return '<button class="x xwp" type="button" data-xw="'+esc(k)+'" aria-label="યાત્રાળુઓનું લખેલું">🖊️'+(c?'<small>'+gu(c)+'</small>':'')+'</button>'}
   return xwPil()?'<button class="x xwp" type="button" data-xw="'+esc(k)+'" aria-label="મારો અનુભવ / માહિતી લખો">🖊️</button>':''};
 const xwBtn=k=>'<span class="xwb" data-xwb="'+esc(k)+'">'+xwBtnIn(k)+'</span>';
 const XWD={rule:'⚠️ નિયમ અને સાવચેતી',mahima:'📖 મહિમા અને માહિતી',exp:'🌸 ભક્તોના અનુભવ'};
@@ -1869,7 +1871,7 @@ function xwKeys(){const o=[],t=document.createElement('template');places().forEa
 function xwAdmin(k){const ov=document.createElement('div');ov.className='ov xws';let all=!k;
   ov.innerHTML='<div class="sheet"><h3>🖊️ યાત્રાળુઓનું લખેલું</h3>'+(k?'<div class="xwk">📍 '+esc(xwName(k))+'</div><div class="xwtabs"><button type="button" data-all="0">આ સ્થળ</button><button type="button" data-all="1">બધાં નવાં</button></div>':'')+'<div class="xwl"></div>'+(k?'<textarea class="sgi xwt" rows="3" maxlength="3000" placeholder="હું પણ આ સ્થળ વિશે લખું…"></textarea><button type="button" class="b1 sgb" data-mine>➕ ઉમેરો</button>':'')+'<div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
   let err=0;
-  ov._draw=()=>{const rows=xwData().rows||[],L=rows.filter(r=>all?r.status==='new':xwAt(r.place,k));
+  ov._draw=()=>{const rows=xwData().rows||[],L=rows.filter(r=>all?r.status==='new':xwAt(r.place,k));xwMark(L);
     ov.querySelectorAll('[data-all]').forEach(b=>{b.classList.toggle('a',(b.dataset.all==='1')===all);if(b.dataset.all==='1')b.textContent='બધાં નવાં ('+gu(xwNew())+')'});
     ov.querySelector('.xwl').innerHTML=(err?'<div class="vsub">નવું ન આવ્યું. ઇન્ટરનેટ ચેક કરો.</div>':'')+(L.length?L.map(r=>'<div class="xwi '+r.status+'"><div class="m"><b>'+esc(r.author_name||'—')+'</b> • '+esc(xwDate(r.created_at))+'<br>📍 '+esc(xwName(r.place))+(r.status==='approved'?'<br><b>'+XWD[r.kind||'exp']+'</b>'+(r.title?' : '+esc(r.title):'')+' • બધાને દેખાય છે':'')+'</div><p>'+esc(r.body)+'</p>'+(r.shown_body?'<div class="m">✏️ સુધારેલું (બધાને આ દેખાશે):</div><p>'+esc(r.shown_body)+'</p>':'')+'<div class="xwa">'+(r.status==='new'?'<button type="button" class="ok" data-ed="'+r.id+'">✅ વિભાગ પસંદ કરી મંજૂર</button>':'<button type="button" data-ed="'+r.id+'">✏️ સુધારો / વિભાગ</button><button type="button" data-hide="'+r.id+'">🙈 છુપાવો</button>')+'<button type="button" data-rm="'+r.id+'" aria-label="કાઢો">🗑</button></div></div>').join(''):'<div class="emp">'+(all?'કોઈ નવું લખાણ નથી.':'આ સ્થળ પર હજી કોઈ લખાણ નથી.')+'</div>')};
   document.body.appendChild(ov);ov._draw();xwLoad().then(r=>{err=r<0;ov._draw()});
