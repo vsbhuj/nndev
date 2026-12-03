@@ -1196,7 +1196,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-139';
+const VER='2026-12-03-140';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1248,6 +1248,7 @@ new MutationObserver(ms=>{
 addEventListener('popstate',()=>{
  if(skip>0){skip--;return}
  if(st.length){hd=Math.max(0,hd-1);st.pop().remove();return}
+ if($('home').classList.contains('on')){history.back();return}
  if(typeof sub!=='undefined'&&sub==='acc'&&tab===4&&$('home').classList.contains('on')===false){acBack();history.pushState({b:2},'');return}
  if(typeof tab!=='undefined'&&tab!==0){show(0);history.pushState({b:2},'');return}
  if(!$('home').classList.contains('on')){showHome();history.pushState({b:2},'');return}
