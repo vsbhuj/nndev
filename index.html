@@ -61,6 +61,7 @@ main{flex:1;min-height:0;overflow-y:auto;padding:10px 12px calc(76px + env(safe-
 .ib.t{background:var(--mar)}
 .plus{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 6px;color:var(--mut);font-size:12.5px;font-weight:600}.plus button{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--gold);background:var(--bar);color:var(--gold);font-size:36px;line-height:1;font-weight:400;cursor:pointer;padding:0 0 4px;box-shadow:0 3px 12px rgba(0,0,0,.45)}
 .addrow{width:100%;border:2px dashed var(--bd);background:none;color:var(--gold);border-radius:15px;padding:8px;font-weight:700;font-size:13.5px;cursor:pointer}
+.cell.dayadd{display:flex;align-items:center;justify-content:center;border-style:dashed}.cell.dayadd b{font-size:34px;line-height:1}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .cell{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:6px 2px 6px;text-align:center;cursor:pointer;color:inherit;min-height:0}
 .cell.cur{border-color:#8a2a52}
@@ -818,7 +819,7 @@ function editItem(i){
 /* ---------- બધા દિવસ ---------- */
 function renderAll(){
   if(!ADM){const ti=todayIdx();$('t1').innerHTML=`<div class="bar">બધા દિવસ<button class="add" data-help>🆘 મદદ</button></div><div class="vsub">સમગ્ર યાત્રા કાર્યક્રમ</div>`+S.days.slice(0,nDays()).map((d,i)=>{const ph=[...d.items.map(r=>r.pl),key(d.night)].find(p=>p&&PHOTO[p]);return `<button class="vday ${i==ti?'today':''}" data-day="${i}"><span class="vph" ${ph?`style="background-image:url(${PHOTO[ph]})"`:''}>${ph?'':'🛕'}</span><span class="vin"><b>દિવસ ${gu(i+1)}${i==ti?' • આજે':''}</b><i>${dShort(i)} ${gu(dayDate(i).getUTCFullYear())}</i><span>📍 ${esc(d.items.filter(r=>!r.n&&r.pl).map(r=>key(r.pl)).join(', ')||key(d.night))}</span></span><em>›</em></button>`}).join('');return}
-  $('t1').innerHTML=`<div class="bar">${gu(nDays())} દિવસ</div><div class="grid3">${S.days.slice(0,nDays()).map((d,i)=>`<button class="cell ${i==sel?'cur':''}" data-day="${i}"><b>${gu(i+1)}</b><i>${dShort(i)}</i><span>${esc(key(d.night))}${String(d.night).includes('?')?' ❓':''}</span></button>`).join('')}</div>`;
+  $('t1').innerHTML=`<div class="grid3">${S.days.slice(0,nDays()).map((d,i)=>`<button class="cell ${i==sel?'cur':''}" data-day="${i}"><b>${gu(i+1)}</b><i>${dShort(i)}</i><span>${esc(key(d.night))}${String(d.night).includes('?')?' ❓':''}</span></button>`).join('')+(S.test?'':'<button class="cell dayadd" data-dayadd aria-label="નવો દિવસ ઉમેરો"><b>＋</b></button>')}</div>`;
 }
 /* ---------- સ્થળો ---------- */
 const isPl=n=>GEO[n]||S.glory[n]||S.cp.some(c=>c.n==n);
@@ -1050,6 +1051,7 @@ document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s);let x;
   if(x=g('nav button')){sub=null;show(+x.dataset.t);renderMore();return}
   if(g('[data-help]')){helpSheet();return}
+  if(g('[data-dayadd]')){if(!confirm('નવો દિવસ ઉમેરવો છે? (દિવસ '+gu(S.days.length+1)+')'))return;S.days.push({items:[{t:'રાત્રે',x:'રાત્રિ રોકાણ',n:1}],night:''});try{const e=dayDate(S.days.length-1);S.end=e.toISOString().slice(0,10)}catch(_){}save();sel=S.days.length-1;render();toast('દિવસ '+gu(S.days.length)+' ઉમેર્યો');return}
   if(x=g('[data-day]')){sel=+x.dataset.day;render();show(0);return}
   if(x=g('[data-ed]')){editItem(+x.dataset.ed);return}
   if(x=g('[data-ri]')){const r=S.days[sel].items[+x.dataset.ri];if(r&&r.pl&&isPl(r.pl))placeSheet(r.pl,+x.dataset.ri);else editItem(+x.dataset.ri);return}
@@ -1193,7 +1195,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-136';
+const VER='2026-12-03-137';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1260,7 +1262,7 @@ function helpMsg(who){libSheet('💬 આયોજકને સંદેશ','<fo
     b.disabled=true;er.textContent='મોકલી રહ્યા છીએ…';let ok=0;try{ok=(await fetch(SB_URL+'/rest/v1/help_messages',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)})).ok}catch(e){}
     if(ok){o.remove();toast('સંદેશ મોકલાયો 🙏')}else{b.disabled=false;er.textContent='સંદેશ ન ગયો. ઇન્ટરનેટ ચેક કરીને ફરી પ્રયત્ન કરો.'}}}
 async function hmLoad(){if(!ADM||!alSes()){bellUp();return 0}try{if(!await alRole()){alRevoke();ADM=false;document.body.classList.add('vw');document.querySelectorAll('.ov').forEach(o=>o.remove());sub=null;render();showHome();toast('તમારો ઍડમિન હક બંધ છે');bellUp();return -1}HM=await alApi('help_messages?select=id,name,phone,body,created_at&done=is.false&order=created_at.desc&limit=100');bellUp();return 1}catch(e){bellUp();return -1}}
-function hmDraw(box,r){if(!box.isConnected)return;box.innerHTML='<div class="sgl">💬 યાત્રાળુના સંદેશ ('+gu(HM.length)+')</div>'+(r===0?'<div class="vsub">સંદેશ જોવા ઍડમિન લોગિન કરો.</div>':r<0?'<div class="vsub">નવા સંદેશ ન આવ્યા. ઇન્ટરનેટ ચેક કરો.</div>':'')+HM.map(m=>{const t=String(m.phone||'').replace(/[^+0-9]/g,'');return '<div class="ntc"><div class="h"><span>🙏 '+esc(m.name)+'</span></div><div class="d">'+esc(new Date(m.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div><p>'+esc(m.body)+'</p>'+(t?yAct(t):'')+'<button class="ycb hmd" type="button" data-hmok="'+esc(m.id)+'">✓ થઈ ગયું</button></div>'}).join('')+(r===1&&!HM.length?'<div class="vsub">કોઈ નવો સંદેશ નથી.</div>':'')}
+function hmDraw(box,r){if(!box.isConnected)return;if(r===1){admSeen();bellUp()}box.innerHTML='<div class="sgl">💬 યાત્રાળુના સંદેશ ('+gu(HM.length)+')</div>'+(r===0?'<div class="vsub">સંદેશ જોવા ઍડમિન લોગિન કરો.</div>':r<0?'<div class="vsub">નવા સંદેશ ન આવ્યા. ઇન્ટરનેટ ચેક કરો.</div>':'')+HM.map(m=>{const t=String(m.phone||'').replace(/[^+0-9]/g,'');return '<div class="ntc"><div class="h"><span>🙏 '+esc(m.name)+'</span></div><div class="d">'+esc(new Date(m.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div><p>'+esc(m.body)+'</p>'+(t?yAct(t):'')+'<button class="ycb hmd" type="button" data-hmok="'+esc(m.id)+'">✓ થઈ ગયું</button></div>'}).join('')+(r===1&&!HM.length?'<div class="vsub">કોઈ નવો સંદેશ નથી.</div>':'')}
 function hmBind(ov){if(!ADM)return;const sh=ov.querySelector('.sheet'),box=document.createElement('div');box.className='hmx';sh.insertBefore(box,sh.querySelector('h3').nextSibling);hmDraw(box,alSes()?2:0);hmLoad().then(r=>hmDraw(box,r));
   box.onclick=async e=>{const b=e.target.closest('[data-hmok]');if(!b)return;e.stopPropagation();b.disabled=true;try{const r=await alApi('help_messages?id=eq.'+encodeURIComponent(b.dataset.hmok),{method:'PATCH',body:{done:true}});if(!r||!r.length)throw new Error('none');HM=HM.filter(m=>m.id!=b.dataset.hmok);bellUp();hmDraw(box,1)}catch(x){b.disabled=false;toast('કામ ન થયું, ફરી પ્રયત્ન કરો')}}}
 setInterval(()=>{if(ADM&&!document.hidden)hmLoad()},60000);document.addEventListener('visibilitychange',()=>{if(ADM&&!document.hidden)hmLoad()});
@@ -1729,8 +1731,11 @@ async function ntLoad(){const who=ntWho();if(!who){lsS(NTK,null);ntDraw();return
     else{const r=await fetch(SB_URL+'/rest/v1/rpc/pilgrim_notices',{method:'POST',cache:'no-store',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:(ytMem||ytSes()).token})});if(!r.ok)return -1;const j=await r.json();
       if(j.state!=='ok'){lsS(NTK,null);ntDraw();ytWatch();return 2}L=j.notes}
     if(ntWho()!==who||!Array.isArray(L))return 0;lsS(NTK,JSON.stringify({who,list:L}));ntDraw();return 1}catch(e){return -1}}
-function bellUp(){const s=new Set(lsJ(NSK,[])),c=ntList().filter(n=>!s.has(n.id)).length+(ADM?HM.length+xwNew():0),b=$('bn');if(b){b.textContent=gu(c);b.classList.toggle('on',c>0)}}
-function ntSeen(){const L=ntList();if(L.length)lsS(NSK,JSON.stringify([...new Set(L.map(n=>n.id).concat(lsJ(NSK,[])))].slice(0,300)))}
+const HSK='nndev-adseen';
+function admItems(){return ADM?HM.map(m=>'h'+m.id).concat(xwMain()?(xwData().rows||[]).filter(r=>r.status==='new').map(r=>'x'+r.id):[]):[]}
+function admSeen(){const L=admItems();if(L.length)lsS(HSK,JSON.stringify([...new Set(L.concat(lsJ(HSK,[])))].slice(0,400)))}
+function bellUp(){const s=new Set(lsJ(NSK,[])),hs=new Set(lsJ(HSK,[])),c=ntList().filter(n=>!s.has(n.id)).length+admItems().filter(i=>!hs.has(i)).length,b=$('bn');if(b){b.textContent=gu(c);b.classList.toggle('on',c>0)}}
+function ntSeen(){admSeen();const L=ntList();if(L.length)lsS(NSK,JSON.stringify([...new Set(L.map(n=>n.id).concat(lsJ(NSK,[])))].slice(0,300)))}
 const ntOld=()=>ADM?(S.notes||[]).filter(n=>!n.demo&&n.t):[];
 function ntDraw(r){const box=document.querySelector('.ov.nts .nls');if(box){const L=ntList(),old=ntOld();
     if(r!==undefined)box.dataset.r=r;const st=+box.dataset.r||0;
