@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1d8d1e55e013ddf1b7411b48dee5a3bf {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_1d8d1e55e013ddf1b7411b48dee5a3bf" ></div>
+        
+<style>#panel{position:fixed;z-index:9999;right:12px;bottom:12px;width:min(340px,90vw);max-height:55vh;overflow:auto;background:#fff;border:1px solid #b99a53;border-radius:12px;padding:12px;color:#382842;box-shadow:0 2px 10px #0004;font:14px sans-serif}#panel h2{font-size:17px;margin:0 0 6px}.entry{padding:8px 0;border-bottom:1px solid #eee}.entry small{display:block;color:#777}#panel button{padding:6px;margin:2px;background:#ede4f5;border:1px solid #b99a53;border-radius:5px}#panel input{width:95%;padding:8px;border:1px solid #ccc}@media(max-width:600px){#panel{max-height:36vh}}</style><div id="panel"><h2>નરનારાયણ દેવ યાત્રા ૨૦૨૭</h2><div>પિન પર ક્લિક કરો • ઉપરથી સેટેલાઇટ પસંદ કરો. નકશો ઓનલાઇન છે. નીચે બધી નામ આધારિત લિંક્સ પણ ઉપલબ્ધ છે.</div><button onclick="map_1d8d1e55e013ddf1b7411b48dee5a3bf.setView([30.117,78.315],14)">ઋષિકેશ ઝૂમ</button><button onclick="map_1d8d1e55e013ddf1b7411b48dee5a3bf.setView([29.95664,78.17086],15)">હરિદ્વાર</button><button onclick="map_1d8d1e55e013ddf1b7411b48dee5a3bf.fitBounds([[29.85,78.0],[31.12,79.65]])">સમગ્ર યાત્રા</button><details><summary>વાહન માર્ગ (૮ વિભાગ)</summary><div class="entry">હરિદ્વાર → લાખામંડળ → જાનકી ચટ્ટી → યમુનોત્રી<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Haridwar%2C%20Uttarakhand&amp;destination=Janki%20Chatti%20Uttarkashi%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Lakhamandal%20Temple">રોડ માર્ગ ખોલો</a></div><div class="entry">જાનકી ચટ્ટી → ઉત્તરકાશી → ગંગનાની → ગંગોત્રી<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Janki%20Chatti%2C%20Uttarakhand&amp;destination=Gangotri%20Temple%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Uttarkashi%7CGangnani">રોડ માર્ગ ખોલો</a></div><div class="entry">ગંગોત્રી → ઉત્તરકાશી → ગુપ્તકાશી → સોનપ્રયાગ<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gangotri%2C%20Uttarakhand&amp;destination=Sonprayag%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Uttarkashi%7CGuptkashi">રોડ માર્ગ ખોલો</a></div><div class="entry">સોનપ્રયાગ → ગૌરીકુંડ → કેદારનાથ → પરત<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sonprayag%2C%20Uttarakhand&amp;destination=Gaurikund%2C%20Uttarakhand&amp;travelmode=driving">રોડ માર્ગ ખોલો</a></div><div class="entry">સોનપ્રયાગ → ત્રિયુગીનારાયણ → ઊખીમઠ<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sonprayag%2C%20Uttarakhand&amp;destination=Ukhimath%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Triyuginarayan%20Temple">રોડ માર્ગ ખોલો</a></div><div class="entry">ઊખીમઠ → કર્ણપ્રયાગ → આદિબદરી → અણીમઠ → જોશીમઠ<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ukhimath%2C%20Uttarakhand&amp;destination=Joshimath%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Karnaprayag%7CAdi%20Badri%7CAnimath">રોડ માર્ગ ખોલો</a></div><div class="entry">જોશીમઠ → ભવિષ્ય બદરી → પરત → યોગધ્યાન બદરી → બદરીનારાયણ<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Joshimath%2C%20Uttarakhand&amp;destination=Badrinath%20Temple%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Pandukeshwar">રોડ માર્ગ ખોલો</a></div><div class="entry">બદરીનાથ → પંચપ્રયાગ → દેવપ્રયાગ → ઋષિકેશ → હરિદ્વાર<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=Badrinath%20Temple%2C%20Uttarakhand&amp;destination=Haridwar%2C%20Uttarakhand&amp;travelmode=driving&amp;waypoints=Joshimath%7CKarnaprayag%7CRudraprayag%7CDevprayag%7CRishikesh">રોડ માર્ગ ખોલો</a></div></details><input id="searchbox" placeholder="તીર્થનું નામ શોધો" oninput="document.querySelectorAll('#directory .entry').forEach(e=>e.hidden=!e.innerText.toLowerCase().includes(this.value.toLowerCase()))"><div id="directory"><div class="entry"><b>30.744695,79.491175</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.744695%2C79.491175" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Alkapuri Glacier Chamoli Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Alkapuri+Glacier+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhim Pul Mana Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhim+Pul+Mana+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Brahma Kapal Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Brahma+Kapal+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Chakratirtha Satopanth Trek Chamoli</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chakratirtha+Satopanth+Trek+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Charan Paduka Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Charan+Paduka+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Devtal Mana Pass Chamoli Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Devtal+Mana+Pass+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Ekadashi Gufha Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Ekadashi+Gufha+Badrinath&amp;query_place_id=ChIJX8tPhJeOpzkRo2SHcYn1Tf4" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Ganesh Gufa Mana Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Ganesh+Gufa+Mana+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Ghantakarna Temple Mana Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Ghantakarna+Temple+Mana+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Keshav Prayag Mana Chamoli</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Keshav+Prayag+Mana+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Lakshmi Van Satopanth Trek Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Lakshmi+Van+Satopanth+Trek+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Leela Dhungi Bamni Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Leela+Dhungi+Bamni+Badrinath&amp;query_place_id=ChIJl_ttKACPpzkRMQ-fB4V24Bw" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Mana Village Chamoli Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Mana+Village+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Mata Murti Temple Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Mata+Murti+Temple+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Muchukund Gufa Mana Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Muchukund+Gufa+Mana+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Narad Kund Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Narad+Kund+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Nilkantha Peak Chamoli Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Nilkantha+Peak+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Sahastradhara Satopanth Trek Chamoli</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Sahastradhara+Satopanth+Trek+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Saraswati Temple Mana Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Saraswati+Temple+Mana+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Satopanth Tal Chamoli Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Satopanth+Tal+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Sheshnetra Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheshnetra+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shri Swaminarayan Temple Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Swaminarayan+Temple+Badrinath&amp;query_place_id=ChIJo8i-OJ-OpzkRcGEPxRW_F5o" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Surya Kund Badrinath Chamoli</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Kund+Badrinath+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Swargarohini Satopanth Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Swargarohini+Satopanth+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Tapt Kund Badrinath</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Tapt+Kund+Badrinath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vasudhara Falls Badrinath Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vasudhara+Falls+Badrinath+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vyas Gufa Mana Uttarakhand</b><small>Badrinath Mana Satopanth</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vyas+Gufa+Mana+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.9031944,78.6801389</b><small>Gangnani Rishi Kund</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.9031944%2C78.6801389" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Gangnath Mandir Bhangeli Gangnani</b><small>Gangnani Rishi Kund</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gangnath+Mandir+Bhangeli+Gangnani" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Parashar Muni Mandir Gangnani</b><small>Gangnani Rishi Kund</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Parashar+Muni+Mandir+Gangnani&amp;query_place_id=ChIJB9ooOPViCDkR_ORbVVOONc8" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Someshwar Maharaj Temple Bhangeli Gangnani</b><small>Gangnani Rishi Kund</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Someshwar+Maharaj+Temple+Bhangeli+Gangnani" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.99444,78.94115</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.99444%2C78.94115" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhagirath Shila Gangotri Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhagirath%20Shila%20Gangotri%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhojbasa Gangotri National Park Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhojbasa%20Gangotri%20National%20Park%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Chirbasa Gangotri National Park Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chirbasa%20Gangotri%20National%20Park%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Ganga Mata Temple Mukhba Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Ganga%20Mata%20Temple%20Mukhba%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Gangotri Ganga Ghat Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gangotri%20Ganga%20Ghat%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Gaumukh Gangotri Glacier Uttarkashi Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gaumukh%20Gangotri%20Glacier%20Uttarkashi%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Kedar Ganga Sangam Gangotri Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kedar%20Ganga%20Sangam%20Gangotri%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Submerged Shivling Gangotri Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Submerged%20Shivling%20Gangotri%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Surya Kund Gangotri Uttarakhand India</b><small>Gangotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Surya%20Kund%20Gangotri%20Uttarakhand%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.732456,79.066737</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.732456%2C79.066737" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.735031,79.066869</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.735031%2C79.066869" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Adi Shankaracharya Samadhi Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Adi+Shankaracharya+Samadhi+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Amrit Kund Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Kund+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhim Shila Kedarnath Uttarakhand</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhim+Shila+Kedarnath+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Chorabari Tal Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chorabari+Tal+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Hans Kund Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Hans+Kund+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Retas Kund Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Retas+Kund+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Rudra Meditation Cave Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Rudra+Meditation+Cave+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shree Bhukund Bhairavnath Mandir Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shree+Bhukund+Bhairavnath+Mandir+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Udak Kund Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Udak+Kund+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vasuki Tal Kedarnath</b><small>Kedarnath Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vasuki+Tal+Kedarnath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.7313333,78.0674722</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.7313333%2C78.0674722" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ASI Sculpture Shed Lakhamandal</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=ASI%20Sculpture%20Shed%20Lakhamandal" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhim Gada Lakhamandal</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhim%20Gada%20Lakhamandal" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Chitasen Devi Mandir Lakhamandal</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chitasen%20Devi%20Mandir%20Lakhamandal" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Chota Kedar Mandir Lakhamandal</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chota%20Kedar%20Mandir%20Lakhamandal" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Draupadi Kuan Lakhamandal</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Draupadi%20Kuan%20Lakhamandal" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Pandav Gufa Lakhamandal Uttarakhand</b><small>Lakhamandal</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Pandav%20Gufa%20Lakhamandal%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.156222,79.226500</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.156222%2C79.226500" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Adi Badri Vishnu Temple, Syalkot, Chamoli, Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Adi+Badri+Vishnu+Temple%2C+Syalkot%2C+Chamoli%2C+Uttarakhand&amp;query_place_id=ChIJVVVVJZTcCTkRYmhKcHDsCtw" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhavishya Badri Temple Subhain Chamoli Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhavishya+Badri+Temple+Subhain+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Chandpur Garhi Khal Chamoli Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chandpur+Garhi+Khal+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Dhyan Badri Temple Urgam Chamoli</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Dhyan+Badri+Temple+Urgam+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Narsingh Temple Joshimath</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Narsingh+Temple+Joshimath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Narsingh Temple Joshimath Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Narsingh+Temple+Joshimath+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Saldhar Tapovan Joshimath Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Saldhar+Tapovan+Joshimath+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shri Vridh Badri Temple Animath Joshimath Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Vridh+Badri+Temple+Animath+Joshimath+Uttarakhand&amp;query_place_id=ChIJq6qqqracpzkR-KlWFGT_Fjc" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shri Yog Badri Temple Pandukeshwar Uttarakhand</b><small>Panch Badri</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Yog+Badri+Temple+Pandukeshwar+Uttarakhand&amp;query_place_id=ChIJRf1SjDeFpzkRoSLnjz09FC4" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Bhavishya Badri Temple Subhain Chamoli</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhavishya+Badri+Temple+Subhain+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Gauri Mata Temple Gaurikund Rudraprayag</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gauri+Mata+Temple+Gaurikund+Rudraprayag" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Jyotirmath Shankaracharya Math Joshimath Uttarakhand</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Jyotirmath+Shankaracharya+Math+Joshimath+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Kalpavriksha Jyoteshwar Mahadev Joshimath</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kalpavriksha+Jyoteshwar+Mahadev+Joshimath" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Kalpeshwar Temple Urgam Chamoli</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kalpeshwar+Temple+Urgam+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Narsingh Temple Joshimath Chamoli Uttarakhand</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Narsingh+Temple+Joshimath+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Narsingh Temple Lower Bazaar Joshimath Chamoli</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Narsingh+Temple+Lower+Bazaar+Joshimath+Chamoli&amp;query_place_id=ChIJmW79_q2cpzkRifAgIVwueMM" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Narsingh Temple Lower Bazaar Joshimath Chamoli Uttarakhand India</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Narsingh+Temple+Lower+Bazaar+Joshimath+Chamoli+Uttarakhand+India&amp;query_place_id=ChIJmW79_q2cpzkRifAgIVwueMM" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shankaracharya Cave Joshimath Chamoli</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shankaracharya+Cave+Joshimath+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Triyuginarayan Temple Rudraprayag Uttarakhand</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Triyuginarayan+Temple+Rudraprayag+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Triyuginarayan Temple Trijuginarayan Rudraprayag Uttarakhand 246471 India</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Triyuginarayan+Temple+Trijuginarayan+Rudraprayag+Uttarakhand+246471+India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vasudev Temple Joshimath Chamoli Uttarakhand</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vasudev+Temple+Joshimath+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vasukiganga Mandakini Sangam Sonprayag Rudraprayag</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vasukiganga+Mandakini+Sangam+Sonprayag+Rudraprayag" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vishnuprayag Sangam Chamoli Uttarakhand</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vishnuprayag+Sangam+Chamoli+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vishwanath Temple Guptkashi Rudraprayag</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vishwanath+Temple+Guptkashi+Rudraprayag" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Vriddha Badri Temple Animath Chamoli</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vriddha+Badri+Temple+Animath+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Yog Dhyan Badri Temple Pandukeshwar Chamoli</b><small>Triyuginarayan Jyotirmath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Yog+Dhyan+Badri+Temple+Pandukeshwar+Chamoli" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shakti Temple Kashi Vishwanath Mandir Uttarkashi</b><small>Uttarkashi Kashi Vishwanath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shakti+Temple+Kashi+Vishwanath+Mandir+Uttarkashi" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shree Kashi Vishwanath Temple Mall Road Uttarkashi Uttarakhand</b><small>Uttarkashi Kashi Vishwanath</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shree+Kashi+Vishwanath+Temple+Mall+Road+Uttarkashi+Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.980110,78.441650</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.980110%2C78.441650" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>30.999800,78.462710</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.999800%2C78.462710" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Divya Shila, Yamunotri Temple, Uttarkashi, Uttarakhand, India</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Divya%20Shila%2C%20Yamunotri%20Temple%2C%20Uttarkashi%2C%20Uttarakhand%2C%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Gauri Kund, Yamunotri Temple, Uttarkashi, Uttarakhand, India</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gauri%20Kund%2C%20Yamunotri%20Temple%2C%20Uttarkashi%2C%20Uttarakhand%2C%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Hanuman Chatti, Yamunotri road, Uttarkashi, Uttarakhand, India</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Hanuman%20Chatti%2C%20Yamunotri%20road%2C%20Uttarkashi%2C%20Uttarakhand%2C%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Saptarishi Kund, Yamunotri, Uttarkashi, Uttarakhand, India</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Saptarishi%20Kund%2C%20Yamunotri%2C%20Uttarkashi%2C%20Uttarakhand%2C%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Shani Dev Temple, Kharsali, Uttarkashi, Uttarakhand, India</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Shani%20Dev%20Temple%2C%20Kharsali%2C%20Uttarkashi%2C%20Uttarakhand%2C%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>Surya Kund, Yamunotri Temple, Uttarkashi, Uttarakhand, India</b><small>Yamunotri Dham</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Surya%20Kund%2C%20Yamunotri%20Temple%2C%20Uttarkashi%2C%20Uttarakhand%2C%20India" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>જૂનો લક્ષ્મણ ઝૂલો / Lakshman Jhula</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.126454%2C78.329753" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ત્રિવેણી ઘાટ / Triveni Ghat Rishikesh</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.103660%2C78.301990" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ત્રિવેણી – સરકારી આયોજન બિંદુ / Triveni Ghat UKMRC reference</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.103747%2C78.304872" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>નીલકંઠ મહાદેવ – આયોજન બિંદુ / Neelkanth Mahadev ropeway terminal reference</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.082972%2C78.338614" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ભરત મંદિર / Sri Bharat Mandir Rishikesh</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.106110%2C78.302030" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>લક્ષ્મણ મંદિર / Lakshman Temple Tapovan</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.126742%2C78.326520" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>વીરભદ્ર ASI સ્થળ / Excavated Site Virbhadra Rishikesh</b><small>ઋષિકેશ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.066667%2C78.279722" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>કેદારનાથ / Kedarnath Temple</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.735031%2C79.066869" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગંગનાની / Gangnani Rishi Kund</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.903194%2C78.680139" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગંગોત્રી / Gangotri Temple</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.994440%2C78.941150" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગુપ્તકાશી – નગર / Guptkashi village</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.528320%2C79.081780" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>જાનકી ચટ્ટી / Janki Chatti</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.980110%2C78.441650" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>મંદાકિની–સરસ્વતી સંગમ / Kedarnath Mandakini Saraswati Sangam</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.732456%2C79.066737" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>યમુનોત્રી / Yamunotri Mandir</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.999800%2C78.462710" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>લાખામંડળ / Lakhamandal ASI Temple</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.731333%2C78.067472" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>સોનપ્રયાગ – નગર / Sonprayag village</b><small>ચારધામ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.631710%2C78.998660" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>અરુંધતી ગુફા / Arundhati Cave Vashishta Gufa</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Arundhati%20Cave%20Vashishta%20Gufa%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>અર્ધનારીશ્વર / Ardhanarishwar Temple Guptkashi</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Ardhanarishwar%20Temple%20Guptkashi%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ઊખીમઠ / Omkareshwar Temple Ukhimath</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Omkareshwar%20Temple%20Ukhimath%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ઋષિકુંડ / Rishi Kund Triveni Ghat Rishikesh</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Rishi%20Kund%20Triveni%20Ghat%20Rishikesh%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>કમલેશ્વર / Kamleshwar Mahadev Temple Srinagar Garhwal</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kamleshwar%20Mahadev%20Temple%20Srinagar%20Garhwal%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>કર્ણપ્રયાગ / Karnaprayag Sangam</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Karnaprayag%20Sangam%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>કુશાવર્ત / Kushavarta Ghat Haridwar</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kushavarta%20Ghat%20Haridwar%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગરુડગંગા / Garud Ganga Pakhi Narsingh Temple Chamoli</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Garud%20Ganga%20Pakhi%20Narsingh%20Temple%20Chamoli%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગુપ્તકાશી / Kashi Vishwanath Temple Guptkashi</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Kashi%20Vishwanath%20Temple%20Guptkashi%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગોપીનાથ / Gopinath Temple Gopeshwar Chamoli</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gopinath%20Temple%20Gopeshwar%20Chamoli%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ગૌરીકુંડ / Gauri Mata Temple Gaurikund</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Gauri%20Mata%20Temple%20Gaurikund%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ચંડી દેવી / Chandi Devi Temple Haridwar</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chandi%20Devi%20Temple%20Haridwar%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>ચંદ્રભાગા સંગમ / Chandrabhaga Ganga Sangam Rishikesh</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Chandrabhaga%20Ganga%20Sangam%20Rishikesh%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>દક્ષેશ્વર / Daksheshwar Mahadev Temple Kankhal</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Daksheshwar%20Mahadev%20Temple%20Kankhal%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>દેવપ્રયાગ / Devprayag Sangam</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Devprayag%20Sangam%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>નંદપ્રયાગ / Nandprayag Sangam</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Nandprayag%20Sangam%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>નંદપ્રયાગ લક્ષ્મીનારાયણ / Lakshmi Narayan Temple Nandprayag</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Lakshmi%20Narayan%20Temple%20Nandprayag%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>નીલકંઠ / Neelkanth Mahadev Temple Pauri Garhwal</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Neelkanth%20Mahadev%20Temple%20Pauri%20Garhwal%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>પાતાળગંગા / Darmi Narsingh Temple Patalganga Chamoli</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Darmi%20Narsingh%20Temple%20Patalganga%20Chamoli%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>મણિકર્ણિકા / Manikarnika Kund Guptkashi</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Manikarnika%20Kund%20Guptkashi%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>મનસા દેવી / Mansa Devi Temple Haridwar</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Mansa%20Devi%20Temple%20Haridwar%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>માયા દેવી / Maya Devi Temple Haridwar</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Maya%20Devi%20Temple%20Haridwar%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>રઘુનાથ / Raghunath Temple Rishikesh</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Raghunath%20Temple%20Rishikesh%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>રુદ્રપ્રયાગ / Rudraprayag Sangam</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Rudraprayag%20Sangam%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>લક્ષ્મીનારાયણ / Lakshmi Narayan Temple Triveni Ghat</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Lakshmi%20Narayan%20Temple%20Triveni%20Ghat%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>વસિષ્ઠ ગુફા / Vashishta Gufa Rishikesh</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vashishta%20Gufa%20Rishikesh%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>વિષ્ણુપ્રયાગ / Vishnuprayag Sangam</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vishnuprayag%20Sangam%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>વીરભદ્ર મહાદેવ / Virbhadra Mahadev Temple Rishikesh</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Virbhadra%20Mahadev%20Temple%20Rishikesh%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>શત્રુઘ્ન / Prachin Shatrughna Temple Muni Ki Reti Rishikesh</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Prachin%20Shatrughna%20Temple%20Muni%20Ki%20Reti%20Rishikesh%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>સતીકુંડ / Sati Kund Kankhal Haridwar</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Sati%20Kund%20Kankhal%20Haridwar%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>સોનપ્રયાગ / Vasukiganga Mandakini Sangam Sonprayag</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Vasukiganga%20Mandakini%20Sangam%20Sonprayag%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>હનુમાન ચટ્ટી / Hanuman Chatti Temple Badrinath</b><small>નવા પૂરક સ્થળો</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Hanuman%20Chatti%20Temple%20Badrinath%20Uttarakhand" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>દેવપ્રયાગ – નગર / Devprayag town</b><small>પરત માર્ગ</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.146100%2C78.598600" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>આદિ બદરી / Adi Badri</b><small>બદરીક્ષેત્ર</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.156222%2C79.226500" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>જોશીમઠ – નગર / Joshimath town</b><small>બદરીક્ષેત્ર</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.555600%2C79.561300" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>બદરીનારાયણ / Badrinath Temple</b><small>બદરીક્ષેત્ર</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.744695%2C79.491175" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>સરસ્વતી મંદિર – માણા / Saraswati Temple Mana</b><small>બદરીક્ષેત્ર</small><a href="https://www.google.com/maps/search/?api=1&amp;query=30.774400%2C79.492940" target="_blank">Google Maps ખોલો</a></div><div class="entry"><b>હર કી પૌડી / Har Ki Pauri, Haridwar</b><small>હરિદ્વાર</small><a href="https://www.google.com/maps/search/?api=1&amp;query=29.956640%2C78.170860" target="_blank">Google Maps ખોલો</a></div></div><small>પિન ફક્ત ઉપલબ્ધ સ્થાનાંકના છે. અન્ય સ્થળો નામથી Google Mapsમાં ખુલશે. સેટેલાઇટ/રોડ માટે ઇન્ટરનેટ જરૂરી.</small></div></body>
+<script>
+    
+    
+            var map_1d8d1e55e013ddf1b7411b48dee5a3bf = L.map(
+                "map_1d8d1e55e013ddf1b7411b48dee5a3bf",
+                {
+                    center: [30.52, 78.72],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+
+            
+
+        
+    
+            var tile_layer_ae11d15641167856408e0272b50c1c43 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ae11d15641167856408e0272b50c1c43.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var tile_layer_a6c9edeee5d1f3734cf4953b67f65eb2 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri, Maxar, Earthstar Geographics and GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a6c9edeee5d1f3734cf4953b67f65eb2.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var feature_group_32bec80cf7b6072a106d7de0f7aef719 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_0389a707711e329501c30baebb71ba21 = L.marker(
+                [30.126742, 78.32652],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_c3193e0f92f57aa9b117a874c7587562 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3805e9fc6a6b604baa6f8a68c25fb769 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2d23294e4613f5dc5825709d5e8920ea = $(`<div id="html_2d23294e4613f5dc5825709d5e8920ea" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>લક્ષ્મણ મંદિર</b><br>Lakshman Temple Tapovan<br>30.126742, 78.326520<br>Overture / MandirMaps લિસ્ટિંગ, સ્થળે બોર્ડ ચકાસવો<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.126742%2C%2078.326520">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.126742,78.32652,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_3805e9fc6a6b604baa6f8a68c25fb769.setContent(html_2d23294e4613f5dc5825709d5e8920ea);
+            
+        
+
+        marker_0389a707711e329501c30baebb71ba21.bindPopup(popup_3805e9fc6a6b604baa6f8a68c25fb769)
+        ;
+
+        
+    
+    
+            marker_0389a707711e329501c30baebb71ba21.bindTooltip(
+                `<div>
+                     લક્ષ્મણ મંદિર
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0389a707711e329501c30baebb71ba21.setIcon(icon_c3193e0f92f57aa9b117a874c7587562);
+            
+    
+            var marker_a7bb082a6e093540e2e7fe1d3c9e7c1a = L.marker(
+                [30.126454, 78.329753],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_31eb53144a68647ee9a97f267697e953 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_79d3aed9501b189788030b6f7261c7d3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ec782a1ff798c6c82a1746cdcefbcc39 = $(`<div id="html_ec782a1ff798c6c82a1746cdcefbcc39" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>જૂનો લક્ષ્મણ ઝૂલો</b><br>Lakshman Jhula<br>30.126454, 78.329753<br>Bridgemeister – પુલનું મધ્યસ્થાન<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.126454%2C%2078.329753">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.126454,78.329753,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_79d3aed9501b189788030b6f7261c7d3.setContent(html_ec782a1ff798c6c82a1746cdcefbcc39);
+            
+        
+
+        marker_a7bb082a6e093540e2e7fe1d3c9e7c1a.bindPopup(popup_79d3aed9501b189788030b6f7261c7d3)
+        ;
+
+        
+    
+    
+            marker_a7bb082a6e093540e2e7fe1d3c9e7c1a.bindTooltip(
+                `<div>
+                     જૂનો લક્ષ્મણ ઝૂલો
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a7bb082a6e093540e2e7fe1d3c9e7c1a.setIcon(icon_31eb53144a68647ee9a97f267697e953);
+            
+    
+            var marker_68ac68940da9ed8511bb00f2265aa46b = L.marker(
+                [30.10611, 78.30203],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_997cd9c2b7a1813c5d36cf0dc6991267 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_10173ced583fac8ceae2caf728d4f822 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_64bfc0fcf1b1544e4856c1c8fb016f87 = $(`<div id="html_64bfc0fcf1b1544e4856c1c8fb016f87" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>ભરત મંદિર</b><br>Sri Bharat Mandir Rishikesh<br>30.106110, 78.302030<br>OSM / Mapcarta – મંદિર<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.106110%2C%2078.302030">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.10611,78.30203,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_10173ced583fac8ceae2caf728d4f822.setContent(html_64bfc0fcf1b1544e4856c1c8fb016f87);
+            
+        
+
+        marker_68ac68940da9ed8511bb00f2265aa46b.bindPopup(popup_10173ced583fac8ceae2caf728d4f822)
+        ;
+
+        
+    
+    
+            marker_68ac68940da9ed8511bb00f2265aa46b.bindTooltip(
+                `<div>
+                     ભરત મંદિર
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_68ac68940da9ed8511bb00f2265aa46b.setIcon(icon_997cd9c2b7a1813c5d36cf0dc6991267);
+            
+    
+            var marker_3c8627eb450c6360f8743e0a20432fee = L.marker(
+                [30.10366, 78.30199],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_02c7c715535d1e0407bd835d845e75e0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_86d8bdb47f6bc1fb9213ce7314972c3e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f8e1dacea3321cac020372eebe21726d = $(`<div id="html_f8e1dacea3321cac020372eebe21726d" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>ત્રિવેણી ઘાટ</b><br>Triveni Ghat Rishikesh<br>30.103660, 78.301990<br>OSM / Mapcarta – ઘાટ<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.103660%2C%2078.301990">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.10366,78.30199,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_86d8bdb47f6bc1fb9213ce7314972c3e.setContent(html_f8e1dacea3321cac020372eebe21726d);
+            
+        
+
+        marker_3c8627eb450c6360f8743e0a20432fee.bindPopup(popup_86d8bdb47f6bc1fb9213ce7314972c3e)
+        ;
+
+        
+    
+    
+            marker_3c8627eb450c6360f8743e0a20432fee.bindTooltip(
+                `<div>
+                     ત્રિવેણી ઘાટ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3c8627eb450c6360f8743e0a20432fee.setIcon(icon_02c7c715535d1e0407bd835d845e75e0);
+            
+    
+            var marker_ad3ffe782c29b44617a6f509272b0822 = L.marker(
+                [30.103747222222225, 78.30487222222222],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_eaeb67c4ec48fb29ffe40b9dbf809a27 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_79869f7d4fe1ae08616c8382f6b273e0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_09d7496b9b693b096593575ba1f36c41 = $(`<div id="html_09d7496b9b693b096593575ba1f36c41" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>ત્રિવેણી – સરકારી આયોજન બિંદુ</b><br>Triveni Ghat UKMRC reference<br>30.103747, 78.304872<br>UKMRC ropeway feasibility 2023 – પ્રસ્તાવિત વિસ્તાર, ઘાટ પિન નહીં<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.103747%2C%2078.304872">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.103747222222225,78.30487222222222,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_79869f7d4fe1ae08616c8382f6b273e0.setContent(html_09d7496b9b693b096593575ba1f36c41);
+            
+        
+
+        marker_ad3ffe782c29b44617a6f509272b0822.bindPopup(popup_79869f7d4fe1ae08616c8382f6b273e0)
+        ;
+
+        
+    
+    
+            marker_ad3ffe782c29b44617a6f509272b0822.bindTooltip(
+                `<div>
+                     ત્રિવેણી – સરકારી આયોજન બિંદુ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ad3ffe782c29b44617a6f509272b0822.setIcon(icon_eaeb67c4ec48fb29ffe40b9dbf809a27);
+            
+    
+            var marker_83460ee410949241a0f49c1223ff4ffa = L.marker(
+                [30.066666666666666, 78.27972222222222],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_c6e660d2f7448af1ea616f8aa3e4332a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f370522a1f9a5b1d7387aa0c0f361130 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_643cd06015f90ba1de8a5cce0f36a545 = $(`<div id="html_643cd06015f90ba1de8a5cce0f36a545" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>વીરભદ્ર ASI સ્થળ</b><br>Excavated Site Virbhadra Rishikesh<br>30.066667, 78.279722<br>ASI – ઉત્ખનન સ્થળ<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.066667%2C%2078.279722">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.066666666666666,78.27972222222222,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_f370522a1f9a5b1d7387aa0c0f361130.setContent(html_643cd06015f90ba1de8a5cce0f36a545);
+            
+        
+
+        marker_83460ee410949241a0f49c1223ff4ffa.bindPopup(popup_f370522a1f9a5b1d7387aa0c0f361130)
+        ;
+
+        
+    
+    
+            marker_83460ee410949241a0f49c1223ff4ffa.bindTooltip(
+                `<div>
+                     વીરભદ્ર ASI સ્થળ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_83460ee410949241a0f49c1223ff4ffa.setIcon(icon_c6e660d2f7448af1ea616f8aa3e4332a);
+            
+    
+            var marker_82f526bda2cfb5987372a60022da633e = L.marker(
+                [30.08297222222222, 78.33861388888889],
+                {
+}
+            ).addTo(feature_group_32bec80cf7b6072a106d7de0f7aef719);
+        
+    
+            var icon_269918477cc736b70830d690ab10588e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d27c25f5db5ecac55261a83ea93fd1bc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7153d0a3cdec9a253c695914ea98bc0d = $(`<div id="html_7153d0a3cdec9a253c695914ea98bc0d" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>નીલકંઠ મહાદેવ – આયોજન બિંદુ</b><br>Neelkanth Mahadev ropeway terminal reference<br>30.082972, 78.338614<br>UKMRC 2023 – પ્રસ્તાવિત ટર્મિનલ, મંદિરનું ગર્ભગૃહ નહીં<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.082972%2C%2078.338614">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.08297222222222,78.33861388888889,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_d27c25f5db5ecac55261a83ea93fd1bc.setContent(html_7153d0a3cdec9a253c695914ea98bc0d);
+            
+        
+
+        marker_82f526bda2cfb5987372a60022da633e.bindPopup(popup_d27c25f5db5ecac55261a83ea93fd1bc)
+        ;
+
+        
+    
+    
+            marker_82f526bda2cfb5987372a60022da633e.bindTooltip(
+                `<div>
+                     નીલકંઠ મહાદેવ – આયોજન બિંદુ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_82f526bda2cfb5987372a60022da633e.setIcon(icon_269918477cc736b70830d690ab10588e);
+            
+    
+            feature_group_32bec80cf7b6072a106d7de0f7aef719.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var feature_group_9423cd071bd1f50fd3f30443d813c14b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_a65579d56ae6ed6d98729c58552b1ea5 = L.marker(
+                [30.7313333, 78.0674722],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_36a88c9267e143f8ab911f7ee4d13089 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2e3003321b5ca48ddea2636721d41b60 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4c01805e91c669e094dcc9d439b0a18d = $(`<div id="html_4c01805e91c669e094dcc9d439b0a18d" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>લાખામંડળ</b><br>Lakhamandal ASI Temple<br>30.731333, 78.067472<br>NMA – મંદિર પરિસર<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.731333%2C%2078.067472">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.7313333,78.0674722,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_2e3003321b5ca48ddea2636721d41b60.setContent(html_4c01805e91c669e094dcc9d439b0a18d);
+            
+        
+
+        marker_a65579d56ae6ed6d98729c58552b1ea5.bindPopup(popup_2e3003321b5ca48ddea2636721d41b60)
+        ;
+
+        
+    
+    
+            marker_a65579d56ae6ed6d98729c58552b1ea5.bindTooltip(
+                `<div>
+                     લાખામંડળ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a65579d56ae6ed6d98729c58552b1ea5.setIcon(icon_36a88c9267e143f8ab911f7ee4d13089);
+            
+    
+            var marker_54e582578d24e1f690c43518f8d89e77 = L.marker(
+                [30.9998, 78.46271],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_a6740bd1d23fd2a701999aaedf2187d6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5b3e0fc42f9f5728b41c9ef97e00233d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_727925fac58463b4c8d9cc25f49647f5 = $(`<div id="html_727925fac58463b4c8d9cc25f49647f5" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>યમુનોત્રી</b><br>Yamunotri Mandir<br>30.999800, 78.462710<br>સરકારી અહેવાલ – મંદિર પરિસર<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.999800%2C%2078.462710">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.9998,78.46271,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_5b3e0fc42f9f5728b41c9ef97e00233d.setContent(html_727925fac58463b4c8d9cc25f49647f5);
+            
+        
+
+        marker_54e582578d24e1f690c43518f8d89e77.bindPopup(popup_5b3e0fc42f9f5728b41c9ef97e00233d)
+        ;
+
+        
+    
+    
+            marker_54e582578d24e1f690c43518f8d89e77.bindTooltip(
+                `<div>
+                     યમુનોત્રી
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_54e582578d24e1f690c43518f8d89e77.setIcon(icon_a6740bd1d23fd2a701999aaedf2187d6);
+            
+    
+            var marker_549cf8d2bc53c654792990b82d6ffc5c = L.marker(
+                [30.98011, 78.44165],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_0ab9b4b0693d7967a572098e808cc9f9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_002f78cd908311bf56be3b175e9a294a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_360e1ed3fcea6f2a255b9791f2492fa2 = $(`<div id="html_360e1ed3fcea6f2a255b9791f2492fa2" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>જાનકી ચટ્ટી</b><br>Janki Chatti<br>30.980110, 78.441650<br>જૂની યમુનોત્રી PDF – માર્ગબિંદુ<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.980110%2C%2078.441650">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.98011,78.44165,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_002f78cd908311bf56be3b175e9a294a.setContent(html_360e1ed3fcea6f2a255b9791f2492fa2);
+            
+        
+
+        marker_549cf8d2bc53c654792990b82d6ffc5c.bindPopup(popup_002f78cd908311bf56be3b175e9a294a)
+        ;
+
+        
+    
+    
+            marker_549cf8d2bc53c654792990b82d6ffc5c.bindTooltip(
+                `<div>
+                     જાનકી ચટ્ટી
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_549cf8d2bc53c654792990b82d6ffc5c.setIcon(icon_0ab9b4b0693d7967a572098e808cc9f9);
+            
+    
+            var marker_6ea04decf708d32f1e169030acc19a4b = L.marker(
+                [30.9031944, 78.6801389],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_82fc13bc8f13290a7bc5e1a4a8602d61 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1ea37949035e6e1967cda469511fcb86 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b1579ea6c331e0c4e3811bc8ea71d142 = $(`<div id="html_b1579ea6c331e0c4e3811bc8ea71d142" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>ગંગનાની</b><br>Gangnani Rishi Kund<br>30.903194, 78.680139<br>CGWB – ગરમ જળસ્રોત<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.903194%2C%2078.680139">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.9031944,78.6801389,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_1ea37949035e6e1967cda469511fcb86.setContent(html_b1579ea6c331e0c4e3811bc8ea71d142);
+            
+        
+
+        marker_6ea04decf708d32f1e169030acc19a4b.bindPopup(popup_1ea37949035e6e1967cda469511fcb86)
+        ;
+
+        
+    
+    
+            marker_6ea04decf708d32f1e169030acc19a4b.bindTooltip(
+                `<div>
+                     ગંગનાની
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6ea04decf708d32f1e169030acc19a4b.setIcon(icon_82fc13bc8f13290a7bc5e1a4a8602d61);
+            
+    
+            var marker_291578a23dde68d81e274af5446aadd0 = L.marker(
+                [30.99444, 78.94115],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_43547d9a95c555df5f43951e3df7050f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8109b2c7ed3f0bfa058edbcc0574b409 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bc878f6aefc77a65cafcffe006500589 = $(`<div id="html_bc878f6aefc77a65cafcffe006500589" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>ગંગોત્રી</b><br>Gangotri Temple<br>30.994440, 78.941150<br>જૂની ગંગોત્રી PDF – નકશા આધારિત<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.994440%2C%2078.941150">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.99444,78.94115,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_8109b2c7ed3f0bfa058edbcc0574b409.setContent(html_bc878f6aefc77a65cafcffe006500589);
+            
+        
+
+        marker_291578a23dde68d81e274af5446aadd0.bindPopup(popup_8109b2c7ed3f0bfa058edbcc0574b409)
+        ;
+
+        
+    
+    
+            marker_291578a23dde68d81e274af5446aadd0.bindTooltip(
+                `<div>
+                     ગંગોત્રી
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_291578a23dde68d81e274af5446aadd0.setIcon(icon_43547d9a95c555df5f43951e3df7050f);
+            
+    
+            var marker_fc849f9576f89a973cfdb63a5c5ee789 = L.marker(
+                [30.735031, 79.066869],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_c27c8b0ba81542980c59ae7f7a729a15 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb10087b2c5af3ba0860e0d6dcca60bd = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_753d11d3bb973c2f8abf4d60767e9880 = $(`<div id="html_753d11d3bb973c2f8abf4d60767e9880" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>કેદારનાથ</b><br>Kedarnath Temple<br>30.735031, 79.066869<br>સરકારી નિરીક્ષણ ફોટાનું સ્થાન<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.735031%2C%2079.066869">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.735031,79.066869,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_fb10087b2c5af3ba0860e0d6dcca60bd.setContent(html_753d11d3bb973c2f8abf4d60767e9880);
+            
+        
+
+        marker_fc849f9576f89a973cfdb63a5c5ee789.bindPopup(popup_fb10087b2c5af3ba0860e0d6dcca60bd)
+        ;
+
+        
+    
+    
+            marker_fc849f9576f89a973cfdb63a5c5ee789.bindTooltip(
+                `<div>
+                     કેદારનાથ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fc849f9576f89a973cfdb63a5c5ee789.setIcon(icon_c27c8b0ba81542980c59ae7f7a729a15);
+            
+    
+            var marker_d981245866b47707b6d2c68c2bb32ffd = L.marker(
+                [30.732456, 79.066737],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_58be594488a83c35622482ae1b61b3b2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8eecdea37c5579046d8c521d48263dc2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ef4c48e91dba0960d0749459e5b21350 = $(`<div id="html_ef4c48e91dba0960d0749459e5b21350" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>મંદાકિની–સરસ્વતી સંગમ</b><br>Kedarnath Mandakini Saraswati Sangam<br>30.732456, 79.066737<br>સરકારી નિરીક્ષણ ફોટાનું સ્થાન<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.732456%2C%2079.066737">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.732456,79.066737,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_8eecdea37c5579046d8c521d48263dc2.setContent(html_ef4c48e91dba0960d0749459e5b21350);
+            
+        
+
+        marker_d981245866b47707b6d2c68c2bb32ffd.bindPopup(popup_8eecdea37c5579046d8c521d48263dc2)
+        ;
+
+        
+    
+    
+            marker_d981245866b47707b6d2c68c2bb32ffd.bindTooltip(
+                `<div>
+                     મંદાકિની–સરસ્વતી સંગમ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d981245866b47707b6d2c68c2bb32ffd.setIcon(icon_58be594488a83c35622482ae1b61b3b2);
+            
+    
+            var marker_1c42da1fa36941844a6559213b03ddff = L.marker(
+                [30.52832, 79.08178],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_573c8e2ef0f058de8364dba7291d4b80 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f4dc90049b394ef6d09830461e907b88 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1c95f353b88e61e64737129912f4c46c = $(`<div id="html_1c95f353b88e61e64737129912f4c46c" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>ગુપ્તકાશી – નગર</b><br>Guptkashi village<br>30.528320, 79.081780<br>Mapcarta – નગર, મંદિર નહીં<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.528320%2C%2079.081780">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.52832,79.08178,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_f4dc90049b394ef6d09830461e907b88.setContent(html_1c95f353b88e61e64737129912f4c46c);
+            
+        
+
+        marker_1c42da1fa36941844a6559213b03ddff.bindPopup(popup_f4dc90049b394ef6d09830461e907b88)
+        ;
+
+        
+    
+    
+            marker_1c42da1fa36941844a6559213b03ddff.bindTooltip(
+                `<div>
+                     ગુપ્તકાશી – નગર
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1c42da1fa36941844a6559213b03ddff.setIcon(icon_573c8e2ef0f058de8364dba7291d4b80);
+            
+    
+            var marker_ff619b0a43e7d797746109ef1fbce5c5 = L.marker(
+                [30.63171, 78.99866],
+                {
+}
+            ).addTo(feature_group_9423cd071bd1f50fd3f30443d813c14b);
+        
+    
+            var icon_ce5283a43b95a86a562360c952661d64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c7014a277b57e368c483ea7429fcef68 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_308aa8c165e93e07362c5fafcdef5484 = $(`<div id="html_308aa8c165e93e07362c5fafcdef5484" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>સોનપ્રયાગ – નગર</b><br>Sonprayag village<br>30.631710, 78.998660<br>Mapcarta – નગર, સંગમ નહીં<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.631710%2C%2078.998660">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.63171,78.99866,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_c7014a277b57e368c483ea7429fcef68.setContent(html_308aa8c165e93e07362c5fafcdef5484);
+            
+        
+
+        marker_ff619b0a43e7d797746109ef1fbce5c5.bindPopup(popup_c7014a277b57e368c483ea7429fcef68)
+        ;
+
+        
+    
+    
+            marker_ff619b0a43e7d797746109ef1fbce5c5.bindTooltip(
+                `<div>
+                     સોનપ્રયાગ – નગર
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ff619b0a43e7d797746109ef1fbce5c5.setIcon(icon_ce5283a43b95a86a562360c952661d64);
+            
+    
+            feature_group_9423cd071bd1f50fd3f30443d813c14b.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var feature_group_fb8032aff49c782c5a99b0a40620aeb6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_5fdc736eb122efe635769f8478a53560 = L.marker(
+                [30.1461, 78.5986],
+                {
+}
+            ).addTo(feature_group_fb8032aff49c782c5a99b0a40620aeb6);
+        
+    
+            var icon_bdd3fbebca30f6a2f3ce9590a8a0fa0f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a6710258d7a8a28835cf1d2913f7dbe6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1f092d10ca1729d68225cf442bbeca6c = $(`<div id="html_1f092d10ca1729d68225cf442bbeca6c" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>દેવપ્રયાગ – નગર</b><br>Devprayag town<br>30.146100, 78.598600<br>Mapcarta – નગર, સંગમ નહીં<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.146100%2C%2078.598600">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.1461,78.5986,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_a6710258d7a8a28835cf1d2913f7dbe6.setContent(html_1f092d10ca1729d68225cf442bbeca6c);
+            
+        
+
+        marker_5fdc736eb122efe635769f8478a53560.bindPopup(popup_a6710258d7a8a28835cf1d2913f7dbe6)
+        ;
+
+        
+    
+    
+            marker_5fdc736eb122efe635769f8478a53560.bindTooltip(
+                `<div>
+                     દેવપ્રયાગ – નગર
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5fdc736eb122efe635769f8478a53560.setIcon(icon_bdd3fbebca30f6a2f3ce9590a8a0fa0f);
+            
+    
+            feature_group_fb8032aff49c782c5a99b0a40620aeb6.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var feature_group_a4b3822acd8086577e2870ed7442e105 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_06ae85813cf5d7d456cf70bf7185139c = L.marker(
+                [30.156222, 79.2265],
+                {
+}
+            ).addTo(feature_group_a4b3822acd8086577e2870ed7442e105);
+        
+    
+            var icon_c773f9349dc26e3c3abf73a80402b548 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e8a091a2f38877261c7f7c083c0dcf45 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f755e48982e66d3dff1731a73da0acb4 = $(`<div id="html_f755e48982e66d3dff1731a73da0acb4" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>આદિ બદરી</b><br>Adi Badri<br>30.156222, 79.226500<br>NMA – પૂર્વ PDFમાં નોંધાયેલ, અન્ય અહેવાલ સાથે તફાવત<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.156222%2C%2079.226500">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.156222,79.2265,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_e8a091a2f38877261c7f7c083c0dcf45.setContent(html_f755e48982e66d3dff1731a73da0acb4);
+            
+        
+
+        marker_06ae85813cf5d7d456cf70bf7185139c.bindPopup(popup_e8a091a2f38877261c7f7c083c0dcf45)
+        ;
+
+        
+    
+    
+            marker_06ae85813cf5d7d456cf70bf7185139c.bindTooltip(
+                `<div>
+                     આદિ બદરી
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_06ae85813cf5d7d456cf70bf7185139c.setIcon(icon_c773f9349dc26e3c3abf73a80402b548);
+            
+    
+            var marker_2f5767627073e1e02c155c3e62362849 = L.marker(
+                [30.744695, 79.491175],
+                {
+}
+            ).addTo(feature_group_a4b3822acd8086577e2870ed7442e105);
+        
+    
+            var icon_29c822e776a68583b82d74400d5c21c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c34ed8c56ac42e32a808fa327c7fb87 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_32ecd1cbcb96c57541376b640fd51a87 = $(`<div id="html_32ecd1cbcb96c57541376b640fd51a87" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>બદરીનારાયણ</b><br>Badrinath Temple<br>30.744695, 79.491175<br>નકશા આધારિત મુખ્ય મંદિર<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.744695%2C%2079.491175">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.744695,79.491175,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_8c34ed8c56ac42e32a808fa327c7fb87.setContent(html_32ecd1cbcb96c57541376b640fd51a87);
+            
+        
+
+        marker_2f5767627073e1e02c155c3e62362849.bindPopup(popup_8c34ed8c56ac42e32a808fa327c7fb87)
+        ;
+
+        
+    
+    
+            marker_2f5767627073e1e02c155c3e62362849.bindTooltip(
+                `<div>
+                     બદરીનારાયણ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2f5767627073e1e02c155c3e62362849.setIcon(icon_29c822e776a68583b82d74400d5c21c3);
+            
+    
+            var marker_3ee4d17771379174a9fe1d9746304b32 = L.marker(
+                [30.5556, 79.5613],
+                {
+}
+            ).addTo(feature_group_a4b3822acd8086577e2870ed7442e105);
+        
+    
+            var icon_8fb53121c6cbe234e58c9b8322428ac5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_491fb2bcad0088f34e608f292cb314b1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2d8b2d9629c7c1800d76164b20d91d31 = $(`<div id="html_2d8b2d9629c7c1800d76164b20d91d31" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>જોશીમઠ – નગર</b><br>Joshimath town<br>30.555600, 79.561300<br>Mapcarta – નગર, મંદિર નહીં<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.555600%2C%2079.561300">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.5556,79.5613,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_491fb2bcad0088f34e608f292cb314b1.setContent(html_2d8b2d9629c7c1800d76164b20d91d31);
+            
+        
+
+        marker_3ee4d17771379174a9fe1d9746304b32.bindPopup(popup_491fb2bcad0088f34e608f292cb314b1)
+        ;
+
+        
+    
+    
+            marker_3ee4d17771379174a9fe1d9746304b32.bindTooltip(
+                `<div>
+                     જોશીમઠ – નગર
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3ee4d17771379174a9fe1d9746304b32.setIcon(icon_8fb53121c6cbe234e58c9b8322428ac5);
+            
+    
+            var marker_a58dcc9cb74577addcf4b173a4c311ba = L.marker(
+                [30.7744, 79.49294],
+                {
+}
+            ).addTo(feature_group_a4b3822acd8086577e2870ed7442e105);
+        
+    
+            var icon_9870b8da108b346ce25decf7092111e0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_729faabc1ea37262ee65a3841ac578a8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_09d78c16dbdb894d3741444cf3e091aa = $(`<div id="html_09d78c16dbdb894d3741444cf3e091aa" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>સરસ્વતી મંદિર – માણા</b><br>Saraswati Temple Mana<br>30.774400, 79.492940<br>નકશા લિસ્ટિંગ – મંદિર<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=30.774400%2C%2079.492940">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@30.7744,79.49294,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_729faabc1ea37262ee65a3841ac578a8.setContent(html_09d78c16dbdb894d3741444cf3e091aa);
+            
+        
+
+        marker_a58dcc9cb74577addcf4b173a4c311ba.bindPopup(popup_729faabc1ea37262ee65a3841ac578a8)
+        ;
+
+        
+    
+    
+            marker_a58dcc9cb74577addcf4b173a4c311ba.bindTooltip(
+                `<div>
+                     સરસ્વતી મંદિર – માણા
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a58dcc9cb74577addcf4b173a4c311ba.setIcon(icon_9870b8da108b346ce25decf7092111e0);
+            
+    
+            feature_group_a4b3822acd8086577e2870ed7442e105.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var feature_group_b1f0a8733370897b732a317b509c537f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_ff8843a183e0b7494f0865511a416dd8 = L.marker(
+                [29.95664, 78.17086],
+                {
+}
+            ).addTo(feature_group_b1f0a8733370897b732a317b509c537f);
+        
+    
+            var icon_37084fad350615d98897e4de8d86aab9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7406f9c84eb19d2514f26aa7d11d2210 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_23da5b430dcbb7de41bdde5e1a2347a9 = $(`<div id="html_23da5b430dcbb7de41bdde5e1a2347a9" style="width: 100.0%; height: 100.0%;"><div style="font-family:sans-serif;min-width:200px"><b>હર કી પૌડી</b><br>Har Ki Pauri, Haridwar<br>29.956640, 78.170860<br>OSM / Mapcarta – ઘાટ વિસ્તાર<hr><a target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=29.956640%2C%2078.170860">Google Maps</a> | <a target="_blank" href="https://www.google.com/maps/@29.95664,78.17086,18z/data=!3m1!1e3">Satellite</a></div></div>`)[0];
+                popup_7406f9c84eb19d2514f26aa7d11d2210.setContent(html_23da5b430dcbb7de41bdde5e1a2347a9);
+            
+        
+
+        marker_ff8843a183e0b7494f0865511a416dd8.bindPopup(popup_7406f9c84eb19d2514f26aa7d11d2210)
+        ;
+
+        
+    
+    
+            marker_ff8843a183e0b7494f0865511a416dd8.bindTooltip(
+                `<div>
+                     હર કી પૌડી
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ff8843a183e0b7494f0865511a416dd8.setIcon(icon_37084fad350615d98897e4de8d86aab9);
+            
+    
+            feature_group_b1f0a8733370897b732a317b509c537f.addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+        
+    
+            var layer_control_1194b08462f10916d4b3c135ba7c49fb_layers = {
+                base_layers : {
+                    "\u0ab0\u0acb\u0aa1 \u0aa8\u0a95\u0ab6\u0acb" : tile_layer_ae11d15641167856408e0272b50c1c43,
+                    "\u0ab8\u0ac7\u0a9f\u0ac7\u0ab2\u0abe\u0a87\u0a9f" : tile_layer_a6c9edeee5d1f3734cf4953b67f65eb2,
+                },
+                overlays :  {
+                    "\u0a8b\u0ab7\u0abf\u0a95\u0ac7\u0ab6" : feature_group_32bec80cf7b6072a106d7de0f7aef719,
+                    "\u0a9a\u0abe\u0ab0\u0aa7\u0abe\u0aae" : feature_group_9423cd071bd1f50fd3f30443d813c14b,
+                    "\u0aaa\u0ab0\u0aa4 \u0aae\u0abe\u0ab0\u0acd\u0a97" : feature_group_fb8032aff49c782c5a99b0a40620aeb6,
+                    "\u0aac\u0aa6\u0ab0\u0ac0\u0a95\u0acd\u0ab7\u0ac7\u0aa4\u0acd\u0ab0" : feature_group_a4b3822acd8086577e2870ed7442e105,
+                    "\u0ab9\u0ab0\u0abf\u0aa6\u0acd\u0ab5\u0abe\u0ab0" : feature_group_b1f0a8733370897b732a317b509c537f,
+                },
+            };
+            let layer_control_1194b08462f10916d4b3c135ba7c49fb = L.control.layers(
+                layer_control_1194b08462f10916d4b3c135ba7c49fb_layers.base_layers,
+                layer_control_1194b08462f10916d4b3c135ba7c49fb_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_1d8d1e55e013ddf1b7411b48dee5a3bf);
+
+        
+    
+            map_1d8d1e55e013ddf1b7411b48dee5a3bf.fitBounds(
+                [[29.85, 78.0], [31.12, 79.65]],
+                {}
+            );
+        
+</script>
+</html>
