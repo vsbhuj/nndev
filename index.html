@@ -713,6 +713,7 @@ if((S.mig||0)<8){const d0=S.days[0],d1=S.days[1];if(d0&&d1&&d1.items.some(r=>r.p
 if((S.mig||0)<9){const d1=S.days[1];if(d1&&d1.items[0]&&d1.items[0].pl==='શુક્રતાલ'){d1.items.unshift({t:'સવારે',x:'કુરુક્ષેત્ર'});d1.items.forEach((r,i)=>{if(!r.n)r.t=['સવારે','બપોરે','પછી'][i]||'પછી'});S.days.splice(1,0,{items:[{t:'સવારે',x:'જયપુરથી દિલ્હી તરફ'},{t:'બપોરે',x:'🍽 રસ્તામાં ઠાકોરજી જમણ / વિરામ'},{t:'પછી',x:'દિલ્હી'},{t:'રાત્રે',x:'દિલ્હીમાં રાત્રિ રોકાણ',n:1}],night:'દિલ્હી'})}S.mig=9;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 if((S.mig||0)<10){const d0=S.days[0],d1=S.days[1];if(d0)d0.items=d0.items.filter(r=>!['ભુજ','આડેસર','રાપર મંદિર'].includes(r.pl));if(d0){let k=0;d0.items.forEach(r=>{if(!r.n)r.t=['સવારે','બપોરે','પછી'][k++]||'પછી'})}if(d1)d1.items=d1.items.filter(r=>!/ઠાકોરજી/.test(r.x||''));S.mig=10;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 if((S.mig||0)<11){S.days.forEach(d=>d.items.forEach(r=>{if(r.x==='કુરુક્ષેત્ર'&&!r.pl)r.pl='કુરુક્ષેત્ર'}));S.sg=S.sg||{};[['બ્રહ્મ સરોવર','29.9600,76.8300'],['સન્નિહિત સરોવર','29.96667,76.83583'],['જ્યોતિસર','29.96139,76.77111']].forEach(([h,v])=>{if(!S.sg['કુરુક્ષેત્ર|'+h])S.sg['કુરુક્ષેત્ર|'+h]=v});S.mig=11;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
+if((S.mig||0)<12){S.bin=S.bin||[];Object.keys(S.delp||{}).forEach(n=>{if(S.days.some(d=>d.items.some(r=>!r.n&&(r.pl==n||key(r.x||'')==n))))binPut(n,false,1)});S.mig=12;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 
 S.pack=S.pack||PACK.map(t=>({t,d:0}));S.rules=(!S.rules||JSON.stringify(S.rules)===JSON.stringify(OLDRULES))?RULES.slice():S.rules;S.glory=S.glory||{};S.pin=S.pin||{};S.cp=S.cp||[];S.dt=S.dt||{};S.ph=S.ph||{};S.edit=!!S.edit;S.test=!!S.test;
 const IDB={open:()=>new Promise((r,j)=>{try{const q=indexedDB.open('nndev',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j()}catch(e){j()}}),
@@ -947,14 +948,14 @@ function placeSheet(n,ri){
     else if(t.closest('[data-pup]'))placeUpload(n,draw);
     else if(t.closest('[data-dsub]')){const k=t.closest('[data-dsub]').dataset.dsub,i=k.indexOf('|');if(delSub(k.slice(0,i),k.slice(i+1)))draw()}
     else if(t.closest('[data-rsts]'))restoreSheet('કાઢેલાં પેટા-સ્થળ',()=>Object.keys(S.del||{}).filter(k=>k.startsWith(n+'|')).map(k=>[k,k.slice(n.length+1)]),k=>{delete S.del[k]},draw);
-    else if(t.closest('[data-rstone]')){if(!ADM)return;delete S.delp[n];save();draw();renderPlaces();renderDay();toast('પાછું આવી ગયું ✅')}
+    else if(t.closest('[data-rstone]')){if(!ADM)return;binBack(n);draw();renderPlaces();renderDay();toast('પાછું આવી ગયું ✅')}
     else if(t.closest('[data-mh]'))secPage(t.closest('[data-mh]').dataset.mh);
     else if(t.closest('[data-ph]'))photoPage(t.closest('[data-ph]').dataset.ph);
     else if(t.closest('[data-rsk]')){const x=t.closest('[data-rsk]');S.sph[x.dataset.rsk].splice(+x.dataset.rsi,1);save();draw()}
     else if(t.closest('[data-sp]'))locEdit(t.closest('[data-sp]').dataset.sp,draw);
     else if(t.closest('[data-addsec]')){modal({title:'➕ પેટા-સ્થળ ઉમેરો',fields:[{k:'h',l:'નામ'},{k:'b',l:'મહિમા',t:'area'},{k:'ll',l:'અક્ષાંશ, રેખાંશ (વૈકલ્પિક)'}],save:v=>{const hh=String(v.h||'').trim();if(!hh)return;S.add=S.add||{};(S.add[n]=S.add[n]||[]).push({h:hh,b:String(v.b||'').trim()});const m=String(v.ll||'').match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(m){S.sg=S.sg||{};S.sg[n+'|'+hh]=m[1]+','+m[2]}save();draw()}})}
     else if(t.closest('[data-gl]'))edit('મહિમા','g',S.glory,'area');
-    else if(t.closest('[data-dp]')){if(!ADM||!confirm('“'+n+'” સ્થળ કાઢી નાખવું છે?'))return;if(cust){S.cp=S.cp.filter(c=>c.n!=n);delete S.glory[n]}else{S.delp=S.delp||{};S.delp[n]=1}save();ov.remove();renderPlaces();renderDay();toast('કાઢી નાખ્યું')}
+    else if(t.closest('[data-dp]')){if(!ADM||!confirm('“'+n+'” સ્થળ કાઢી નાખવું છે?\n(દિવસના કાર્યક્રમમાંથી પણ નીકળશે. 🗑 કચરાપેટીમાંથી પાછું લાવી શકાશે.)'))return;binPut(n,cust);ov.remove();renderPlaces();renderDay();toast('કચરાપેટીમાં મૂક્યું 🗑')}
     else if(t.closest('[data-rp]')){S.ph[n].splice(+t.closest('[data-rp]').dataset.rp,1);save();draw()}};
   ov.onchange=e=>{const sk=e.target.dataset&&e.target.dataset.sfile;if(!sk&&!e.target.matches('[data-file]'))return;
     [...e.target.files].slice(0,3).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
@@ -1196,7 +1197,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-141';
+const VER='2026-12-03-143';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1208,7 +1209,7 @@ chkVer();setInterval(chkVer,300000);document.addEventListener('visibilitychange'
 function showHome(){try{const st=new Date((S.start||'2027-09-21')+'T00:00:00');$('hst').innerHTML='<span>'+gu(st.getDate())+' '+MON[st.getMonth()]+' '+gu(st.getFullYear())+'</span>'}catch(e){}try{const f=v=>{const p=v.split('-').map(Number);return gu(p[2])+' '+MON[p[1]-1]},st=S.start||'2027-09-21',en=S.end||'2027-10-14';$('hdt').innerHTML=f(st)+' થી '+f(en)+' '+gu(en.slice(0,4))}catch(e){}$('hv').textContent='વર્ઝન '+VER;$('home').classList.add('on')}
 function openYatra(){$('home').classList.remove('on');sub=null;renderAll();renderMore();show(ADM?0:1);ntEnter();if(!ADM){const c=document.querySelector('.vday.today');if(c)c.scrollIntoView({block:'center'})}}
 $('hyt').addEventListener('click',()=>yatGate());
-$('abtn').addEventListener('click',()=>{if(!ADM)return;libSheet('🛠 ઍડમિન',[['lg','🔑 Login'],['acc','💰 Account']].concat(alSes()&&roleGet()==='main'?[['yo','🛕 Yatra ON / OFF']]:[],[['view','👁 Pilgrim View']]).concat(alSes()?(roleGet()==='main'?[['adm','👥 Admins']]:[]).concat([['pw','🔒 Password']]):[]).map(([k,t])=>'<button class="sl" data-ad="'+k+'">'+t+'</button>').join(''));const o=[...document.querySelectorAll('.ov')].pop();o.onclick=e=>{const k=e.target.dataset.ad;if(e.target!=o&&!k&&e.target.dataset.c===undefined)return;o.remove();if(k=='lg')alOpen();else if(k=='adm')admList();else if(k=='yo')yatraSheet();else if(k=='pw')pwSheet();else if(k=='acc'){sub='acc';show(4);renderMore()}else if(k=='set')settings();else if(k=='yat'){sub=null;show(3)}else if(k=='view'){ADM=false;document.body.classList.add('vw');bellUp();sub=null;render();showHome()}}});
+$('abtn').addEventListener('click',()=>{if(!ADM)return;libSheet('🛠 ઍડમિન',[['lg','🔑 Login'],['acc','💰 Account'],['bin','🗑 કચરાપેટી'+((S.bin||[]).length?' ('+gu(S.bin.length)+')':'')]].concat(alSes()&&roleGet()==='main'?[['yo','🛕 Yatra ON / OFF']]:[],[['view','👁 Pilgrim View']]).concat(alSes()?(roleGet()==='main'?[['adm','👥 Admins']]:[]).concat([['pw','🔒 Password']]):[]).map(([k,t])=>'<button class="sl" data-ad="'+k+'">'+t+'</button>').join(''));const o=[...document.querySelectorAll('.ov')].pop();o.onclick=e=>{const k=e.target.dataset.ad;if(e.target!=o&&!k&&e.target.dataset.c===undefined)return;o.remove();if(k=='lg')alOpen();else if(k=='bin')binSheet();else if(k=='adm')admList();else if(k=='yo')yatraSheet();else if(k=='pw')pwSheet();else if(k=='acc'){sub='acc';show(4);renderMore()}else if(k=='set')settings();else if(k=='yat'){sub=null;show(3)}else if(k=='view'){ADM=false;document.body.classList.add('vw');bellUp();sub=null;render();showHome()}}});
 function helpSheet(){libSheet('🆘 મદદ','<a class="sl vcall" href="tel:112">📞 ઇમર્જન્સી 112 (ભારત)</a><div class="vsub">અનુભવ કે માહિતી મોકલવા તે સ્થળનું પાનું ખોલી 🖊️ દબાવો.</div><div class="vsub">આયોજકનો ફોન અને WhatsApp નંબર જલ્દી ઉમેરાશે.</div>');const o=[...document.querySelectorAll('.ov')].pop();o.onclick=e=>{if(e.target==o||e.target.dataset.c!==undefined)o.remove()}}
 /* યાત્રાળુ ચરિત્ર/માહિતી મોકલે → Supabase suggestions (ફક્ત insert; વાંચે ફક્ત ઍડમિન) */
 const SB_URL='https://wpcaujyjsaumudfmdplu.supabase.co',SB_KEY='sb_publishable_dxJNzkJqS2e6gk533lLW6A_GTQ0CUAh',SUGQ='nndev-sugq';
@@ -1222,6 +1223,22 @@ function sugSheet(pl){const opts=places().map(p=>'<option value="'+esc(p.n)+'">'
   if(t.closest('[data-sgs]')){const x={place:o.querySelector('#sgp').value.trim(),body:o.querySelector('#sgb').value.trim(),sender:o.querySelector('#sgs').value.trim()};if(x.body.length<5){toast('થોડું વધુ લખો');return}
    t.disabled=true;const r=navigator.onLine?await sugPost(x):0;if(r===1){o.remove();toast('મોકલાયું 🙏 ઍડમિન તપાસીને ઉમેરશે')}else if(r===-1){t.disabled=false;toast('મોકલી ન શકાયું, લખાણ તપાસો')}else{const q=sugQ();q.push(x);sugQ(q);o.remove();toast('નેટવર્ક નથી. નેટવર્ક આવે ત્યારે આપમેળે જશે')}}}}
 document.body.classList.add('vw');
+/* ---------- કચરાપેટી ---------- */
+function binPut(n,cust,ns){S.bin=S.bin||[];const rows=[];S.days.forEach((d,di)=>{for(let i=d.items.length-1;i>=0;i--){const it=d.items[i];if(!it.n&&(it.pl==n||key(it.x||'')==n)){rows.unshift({d:di,i,it});d.items.splice(i,1)}}});
+  const e={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),n,at:Date.now(),rows};
+  if(cust){e.cp=S.cp.find(c=>c.n==n)||null;e.gl=S.glory[n]!=null?S.glory[n]:null;S.cp=S.cp.filter(c=>c.n!=n);delete S.glory[n]}else{S.delp=S.delp||{};S.delp[n]=1}
+  S.bin.push(e);if(!ns)save()}
+function binBack(n,id){S.bin=S.bin||[];const k=S.bin.findIndex(e=>id?e.id===id:e.n===n);
+  if(k<0){if(S.delp)delete S.delp[n];save();return}
+  const e=S.bin.splice(k,1)[0];
+  if(e.cp){if(!S.cp.some(c=>c.n==e.cp.n))S.cp.push(e.cp);if(e.gl!=null)S.glory[e.n]=e.gl}else if(S.delp)delete S.delp[e.n];
+  e.rows.sort((a,b)=>a.d-b.d||a.i-b.i).forEach(r=>{const d=S.days[r.d];if(d)d.items.splice(Math.min(r.i,d.items.length),0,r.it)});
+  save()}
+function binSheet(){const ov=libSheet('🗑 કચરાપેટી','<div class="binl"></div>');const L=ov.querySelector('.binl');
+  const draw=()=>{const B=(S.bin||[]).slice().reverse();L.innerHTML=B.length?B.map(e=>'<div class="ntc"><div class="h"><span>'+esc(e.n)+'</span></div><div class="d">'+esc(new Date(e.at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+(e.rows&&e.rows.length?' · દિવસના '+gu(e.rows.length)+' કાર્યક્રમ સાથે':'')+'</div><button class="rst" data-bk="'+esc(e.id)+'">↩️ પાછું લાવો</button><button class="lnk dsb" data-bx="'+esc(e.id)+'">❌ હંમેશ માટે કાઢો</button></div>').join(''):'<div class="vsub">કચરાપેટી ખાલી છે. કાઢેલું સ્થળ અહીં આવશે અને ત્યાં સુધી રહેશે જ્યાં સુધી તમે હંમેશ માટે ન કાઢો.</div>'};
+  draw();const old=ov.onclick;ov.addEventListener('click',e=>{const k=e.target.closest('[data-bk]'),x=e.target.closest('[data-bx]');
+    if(k){const id=k.dataset.bk,en=S.bin.find(z=>z.id===id);binBack(en&&en.n,id);draw();renderPlaces();renderDay();toast('પાછું આવી ગયું ✅')}
+    else if(x&&confirm('હંમેશ માટે કાઢી નાખવું છે? પાછું નહિ આવે.')){S.bin=S.bin.filter(z=>z.id!==x.dataset.bx);save();draw()}})}
 function libSheet(title,body){const ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="sheet"><h3>'+title+'</h3>'+body+'<div class="btns"><button class="b2" data-c>બંધ</button></div></div>';document.body.appendChild(ov);
  ov.onclick=e=>{const t=e.target.closest('[data-p]');if(e.target==ov||e.target.dataset.c!==undefined){ov.remove();return}if(t){placeSheet(t.dataset.p)}};return ov}
 const mapUrl=n=>{const g=GEO[n]||[n,0,0];const q=pinQ(n)||QRY[n]||((g[1]||g[2])?g[1]+','+g[2]:n);return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
