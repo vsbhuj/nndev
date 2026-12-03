@@ -741,6 +741,9 @@ if((S.mig||0)<13){const D=S.days,has=(d,f)=>d&&d.items.some(f),ok=D.length>13&&h
    mk([P('ઋષિકેશ'),T('લક્ષ્મણ ઝૂલા'),P('હરિદ્વાર')],'હરિદ્વાર','હરિદ્વારમાં રાત્રિ રોકાણ')];
   D.splice(3,10,...N)}
  S.mig=13;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
+if((S.mig||0)<14){const d=S.days.find(d=>d.items.some(r=>r.pl==='વૃદ્ધ બદ્રી')&&d.items.some(r=>r.x==='ગરુડ ગંગા તરફ'));
+ if(d){const g=d.items.find(r=>r.x==='ગરુડ ગંગા તરફ');g.x='ગરુડ ગંગા';g.pl='ગરુડ ગંગા';const n=d.items.find(r=>r.n);if(n)n.x='રસ્તામાં ક્યાંક રાત્રિ રોકાણ';d.night='રસ્તામાં'}
+ S.mig=14;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 
 S.pack=S.pack||PACK.map(t=>({t,d:0}));S.rules=(!S.rules||JSON.stringify(S.rules)===JSON.stringify(OLDRULES))?RULES.slice():S.rules;S.glory=S.glory||{};S.pin=S.pin||{};S.cp=S.cp||[];S.dt=S.dt||{};S.ph=S.ph||{};S.edit=!!S.edit;S.test=!!S.test;
 const IDB={open:()=>new Promise((r,j)=>{try{const q=indexedDB.open('nndev',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j()}catch(e){j()}}),
@@ -1225,7 +1228,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-145';
+const VER='2026-12-03-146';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
