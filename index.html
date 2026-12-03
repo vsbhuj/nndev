@@ -1196,7 +1196,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-138';
+const VER='2026-12-03-139';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1260,8 +1260,14 @@ function helpMsg(who){libSheet('💬 આયોજકને સંદેશ','<fo
   o.onclick=e=>{e.stopPropagation();if(e.target==o||e.target.dataset.c!==undefined)o.remove()};
   f.onsubmit=async ev=>{ev.preventDefault();const x={name:o.querySelector('#hmn').value.trim(),phone:o.querySelector('#hmp').value.replace(/[૦-૯]/g,d=>'૦૧૨૩૪૫૬૭૮૯'.indexOf(d)).replace(/[^+0-9]/g,'').slice(0,19),body:o.querySelector('#hmb').value.trim()};
     if(x.name.length<2||x.body.length<3){er.textContent='નામ અને સંદેશ લખો.';return}if(!/^\+?[0-9]{0,18}$/.test(x.phone)){er.textContent='મોબાઇલ નંબર બરાબર લખો.';return}
-    b.disabled=true;er.textContent='મોકલી રહ્યા છીએ…';let ok=0;try{ok=(await fetch(SB_URL+'/rest/v1/help_messages',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)})).ok}catch(e){}
-    if(ok){o.remove();toast('સંદેશ મોકલાયો 🙏')}else{b.disabled=false;er.textContent='સંદેશ ન ગયો. ઇન્ટરનેટ ચેક કરીને ફરી પ્રયત્ન કરો.'}}}
+    b.disabled=true;er.textContent='મોકલી રહ્યા છીએ…';
+    const q=lsJ(HMQ,[]);q.push(x);lsS(HMQ,JSON.stringify(q));await hmFlush();
+    if(!lsJ(HMQ,[]).some(i=>i.body===x.body&&i.name===x.name&&i.phone===x.phone)){o.remove();toast('સંદેશ મોકલાયો 🙏')}
+    else{o.remove();toast('સંદેશ ફોનમાં સાચવ્યો ✅ ઇન્ટરનેટ આવતાં આપોઆપ જશે',5000)}}}
+const HMQ='nndev-hmq';let hmFl=false;
+async function hmSendOne(x){try{return (await fetch(SB_URL+'/rest/v1/help_messages',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)})).ok}catch(e){return false}}
+async function hmFlush(){if(hmFl)return 0;hmFl=true;let n=0;try{for(;;){const q=lsJ(HMQ,[]);if(!q.length)break;if(!await hmSendOne(q[0]))break;const r=lsJ(HMQ,[]);r.shift();lsS(HMQ,r.length?JSON.stringify(r):null);n++}}finally{hmFl=false}return n}
+setTimeout(hmFlush,3000);window.addEventListener('online',hmFlush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hmFlush()});setInterval(()=>{if(!document.hidden)hmFlush()},90000);
 async function hmLoad(){if(!ADM||!alSes()){bellUp();return 0}try{if(!await alRole()){alRevoke();ADM=false;document.body.classList.add('vw');document.querySelectorAll('.ov').forEach(o=>o.remove());sub=null;render();showHome();toast('તમારો ઍડમિન હક બંધ છે');bellUp();return -1}HM=await alApi('help_messages?select=id,name,phone,body,created_at&done=is.false&order=created_at.desc&limit=100');bellUp();return 1}catch(e){bellUp();return -1}}
 function hmDraw(box,r){if(!box.isConnected)return;if(r===1){admSeen();bellUp()}box.innerHTML='<div class="sgl">💬 યાત્રાળુના સંદેશ ('+gu(HM.length)+')</div>'+(r===0?'<div class="vsub">સંદેશ જોવા ઍડમિન લોગિન કરો.</div>':r<0?'<div class="vsub">નવા સંદેશ ન આવ્યા. ઇન્ટરનેટ ચેક કરો.</div>':'')+HM.map(m=>{const t=String(m.phone||'').replace(/[^+0-9]/g,'');return '<div class="ntc"><div class="h"><span>🙏 '+esc(m.name)+'</span></div><div class="d">'+esc(new Date(m.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div><p>'+esc(m.body)+'</p>'+(t?yAct(t):'')+'<button class="ycb hmd" type="button" data-hmok="'+esc(m.id)+'">✓ થઈ ગયું</button></div>'}).join('')+(r===1&&!HM.length?'<div class="vsub">કોઈ નવો સંદેશ નથી.</div>':'')}
 function hmBind(ov){if(!ADM)return;const sh=ov.querySelector('.sheet'),box=document.createElement('div');box.className='hmx';sh.insertBefore(box,sh.querySelector('h3').nextSibling);hmDraw(box,alSes()?2:0);hmLoad().then(r=>hmDraw(box,r));
