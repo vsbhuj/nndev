@@ -62,6 +62,7 @@ main{flex:1;min-height:0;overflow-y:auto;padding:10px 12px calc(76px + env(safe-
 .plus{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 6px;color:var(--mut);font-size:12.5px;font-weight:600}.plus button{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--gold);background:var(--bar);color:var(--gold);font-size:36px;line-height:1;font-weight:400;cursor:pointer;padding:0 0 4px;box-shadow:0 3px 12px rgba(0,0,0,.45)}
 .addrow{width:100%;border:2px dashed var(--bd);background:none;color:var(--gold);border-radius:15px;padding:8px;font-weight:700;font-size:13.5px;cursor:pointer}
 .cell.dayadd{display:flex;align-items:center;justify-content:center;border-style:dashed}.cell.dayadd b{font-size:34px;line-height:1}
+.ndh{position:sticky;top:0;z-index:1;margin:12px 0 6px;padding:4px 12px;border-radius:12px;background:#e9dcf6;color:#4a1766;font-weight:800;font-size:13px;text-align:center}.nnw{color:#c0392b;font-weight:800;font-size:12px;margin:0 0 -4px 6px}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .cell{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:6px 2px 6px;text-align:center;cursor:pointer;color:inherit;min-height:0}
 .cell.cur{border-color:#8a2a52}
@@ -1195,7 +1196,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-137';
+const VER='2026-12-03-138';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1737,11 +1738,15 @@ function admSeen(){const L=admItems();if(L.length)lsS(HSK,JSON.stringify([...new
 function bellUp(){const s=new Set(lsJ(NSK,[])),hs=new Set(lsJ(HSK,[])),c=ntList().filter(n=>!s.has(n.id)).length+admItems().filter(i=>!hs.has(i)).length,b=$('bn');if(b){b.textContent=gu(c);b.classList.toggle('on',c>0)}}
 function ntSeen(){admSeen();const L=ntList();if(L.length)lsS(NSK,JSON.stringify([...new Set(L.map(n=>n.id).concat(lsJ(NSK,[])))].slice(0,300)))}
 const ntOld=()=>ADM?(S.notes||[]).filter(n=>!n.demo&&n.t):[];
+let NSNAP=null;
+function ntGrp(L,card){const sn=NSNAP||new Set(lsJ(NSK,[])),dk=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(),now=new Date(),yd=new Date(now.getTime()-864e5);let last='',h='';
+  L.forEach(n=>{const d=new Date(n.created_at),k=dk(d);if(k!==last){last=k;h+='<div class="ndh">'+(k===dk(now)?'આજે':k===dk(yd)?'ગઈકાલે':esc(d.toLocaleDateString('gu-IN',{day:'numeric',month:'long',year:'numeric'})))+'</div>'}
+    h+=(sn.has(n.id)?'':'<div class="nnw">● નવી</div>')+card(n)});return h}
 function ntDraw(r){const box=document.querySelector('.ov.nts .nls');if(box){const L=ntList(),old=ntOld();
     if(r!==undefined)box.dataset.r=r;const st=+box.dataset.r||0;
-    box.innerHTML=!ntWho()?'<div class="emp">સૂચના જોવા યાત્રામાં લોગિન કરો.</div>':(st<0?'<div class="vsub">નવી સૂચના ન આવી. ઇન્ટરનેટ ચેક કરો.</div>':'')+L.map(n=>'<div class="ntc '+(n.important?'imp':'')+'"><div class="h"><span>'+(n.important?'⚠️ ':'📢 ')+esc(n.title)+'</span>'+(ADM?'<button class="ib" data-ne="'+esc(n.id)+'" aria-label="ફેરફાર">✏️</button>':'')+'</div>'+(n.when_text?'<div class="d">'+esc(n.when_text)+'</div>':'')+(n.body?'<p>'+esc(n.body)+'</p>':'')+'<div class="d">'+esc(new Date(n.created_at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+'</div></div>').join('')+(!L.length?'<div class="emp">'+(st?'હજી કોઈ સૂચના નથી.':'સૂચના લાવી રહ્યા છીએ…')+'</div>':'')+(old.length?'<div class="sgl">ફક્ત આ ફોનમાં રહેલી જૂની સૂચના</div>'+old.map((n,i)=>'<div class="ntc"><div class="h"><span>'+esc(n.t)+'</span><button class="ib" data-no="'+i+'">📤 મોકલો</button></div>'+(n.b?'<p>'+esc(n.b)+'</p>':'')+'</div>').join(''):'');
+    box.innerHTML=!ntWho()?'<div class="emp">સૂચના જોવા યાત્રામાં લોગિન કરો.</div>':(st<0?'<div class="vsub">નવી સૂચના ન આવી. ઇન્ટરનેટ ચેક કરો.</div>':'')+ntGrp(L,n=>'<div class="ntc '+(n.important?'imp':'')+'"><div class="h"><span>'+(n.important?'⚠️ ':'📢 ')+esc(n.title)+'</span>'+(ADM?'<button class="ib" data-ne="'+esc(n.id)+'" aria-label="ફેરફાર">✏️</button>':'')+'</div>'+(n.when_text?'<div class="d">'+esc(n.when_text)+'</div>':'')+(n.body?'<p>'+esc(n.body)+'</p>':'')+'<div class="d">'+esc(new Date(n.created_at).toLocaleTimeString('gu-IN',{hour:'numeric',minute:'2-digit'}))+'</div></div>')+(!L.length?'<div class="emp">'+(st?'હજી કોઈ સૂચના નથી.':'સૂચના લાવી રહ્યા છીએ…')+'</div>':'')+(old.length?'<div class="sgl">ફક્ત આ ફોનમાં રહેલી જૂની સૂચના</div>'+old.map((n,i)=>'<div class="ntc"><div class="h"><span>'+esc(n.t)+'</span><button class="ib" data-no="'+i+'">📤 મોકલો</button></div>'+(n.b?'<p>'+esc(n.b)+'</p>':'')+'</div>').join(''):'');
     ntSeen()}bellUp()}
-function noteOpen(){document.querySelectorAll('.ov.nts').forEach(o=>o.remove());const ov=document.createElement('div');ov.className='ov nts';
+function noteOpen(){document.querySelectorAll('.ov.nts').forEach(o=>o.remove());NSNAP=new Set(lsJ(NSK,[]));const ov=document.createElement('div');ov.className='ov nts';
   ov.innerHTML='<div class="sheet"><h3>🔔 સૂચનાઓ</h3><div class="npx"></div>'+(ADM?'<button class="b1" data-na style="width:100%;margin-bottom:10px;border:0;border-radius:14px;padding:11px;font-weight:800">➕ નવી સૂચના</button>':'')+'<div class="nls"></div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
   document.body.appendChild(ov);hmBind(ov);xwBell(ov);if(ADM)xwLoad();ntDraw(0);pushDraw();ntLoad().then(r=>ntDraw(r<0?-1:1));
   ov.onclick=e=>{const t=e.target.closest('button')||e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();return}
