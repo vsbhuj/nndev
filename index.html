@@ -724,6 +724,23 @@ if((S.mig||0)<9){const d1=S.days[1];if(d1&&d1.items[0]&&d1.items[0].pl==='શુ
 if((S.mig||0)<10){const d0=S.days[0],d1=S.days[1];if(d0)d0.items=d0.items.filter(r=>!['ભુજ','આડેસર','રાપર મંદિર'].includes(r.pl));if(d0){let k=0;d0.items.forEach(r=>{if(!r.n)r.t=['સવારે','બપોરે','પછી'][k++]||'પછી'})}if(d1)d1.items=d1.items.filter(r=>!/ઠાકોરજી/.test(r.x||''));S.mig=10;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 if((S.mig||0)<11){S.days.forEach(d=>d.items.forEach(r=>{if(r.x==='કુરુક્ષેત્ર'&&!r.pl)r.pl='કુરુક્ષેત્ર'}));S.sg=S.sg||{};[['બ્રહ્મ સરોવર','29.9600,76.8300'],['સન્નિહિત સરોવર','29.96667,76.83583'],['જ્યોતિસર','29.96139,76.77111']].forEach(([h,v])=>{if(!S.sg['કુરુક્ષેત્ર|'+h])S.sg['કુરુક્ષેત્ર|'+h]=v});S.mig=11;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 if((S.mig||0)<12){S.bin=S.bin||[];Object.keys(S.delp||{}).forEach(n=>{if(S.days.some(d=>d.items.some(r=>!r.n&&(r.pl==n||key(r.x||'')==n))))binPut(n,false,1)});S.mig=12;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
+/* દિવસ ૪ થી ૧૪: ઉત્તરાખંડ ચાર ધામ કાર્યક્રમ (ફાઇનલ) */
+if((S.mig||0)<13){const D=S.days,has=(d,f)=>d&&d.items.some(f),ok=D.length>13&&has(D[3],r=>/હરિદ્વાર/.test(r.x||''))&&has(D[4],r=>r.pl==='લાખામંડળ')&&has(D[12],r=>/હરિદ્વાર/.test(r.x||r.pl||''))&&has(D[13],r=>r.pl==='ચક્રતીર્થ');
+ if(ok){const P=n=>({x:n,pl:n}),T=x=>({x}),mk=(a,nt,ntx)=>{const L=['સવારે','બપોરે','પછી','પછી','પછી','પછી'];return{items:[...a.map((r,i)=>Object.assign({t:L[i]||'પછી'},r)),{t:'રાત્રે',x:ntx,n:1}],night:nt}},LUNCH='🍽 રસ્તામાં ઠાકોરજી જમણ / વિરામ';
+  const N=[
+   mk([T('હરિદ્વારથી લાખામંડળ તરફ'),T(LUNCH),P('લાખામંડળ')],'જાનકી ચટ્ટી','જાનકી ચટ્ટીમાં રાત્રિ રોકાણ'),
+   mk([P('યમુનોત્રી'),T('સવારે વહેલા ચાલવું; નીચે આવીને જમણ'),T('નેતાલા તરફ')],'નેતાલા','નેતાલામાં રાત્રિ રોકાણ'),
+   mk([P('ગંગોત્રી'),T(LUNCH),T('નેતાલાથી આગળ કેદારનાથ રોડ તરફ')],'કેદારનાથ રોડ','કેદારનાથ રોડ પર રાત્રિ રોકાણ'),
+   mk([T('કેદારનાથ રોડથી ગુપ્ત કાશી તરફ'),P('ગુપ્ત કાશી'),T('સીતાપુર તરફ')],'સીતાપુર','સીતાપુર (રસ્તા પર આજુબાજુ) રાત્રિ રોકાણ'),
+   mk([P('કેદારનાથ'),T('સવારે વહેલા ચઢાણ; બપોર–સાંજ સુધી પાછા સીતાપુર')],'સીતાપુર','સીતાપુરમાં રાત્રિ રોકાણ'),
+   mk([T('સીતાપુરથી વહેલા નીકળવું'),P('ત્રિયુગીનારાયણ'),T('પીપલકોટી તરફ')],'પીપલકોટી','પીપલકોટી આજુબાજુ રાત્રિ રોકાણ'),
+   mk([T('પીપલકોટીથી જોશીમઠ થઈને'),P('જોશીમઠ'),P('બદ્રીનારાયણ'),T('પહોંચવાનો સમય નક્કી નહીં')],'બદ્રીનારાયણ','બદ્રીનારાયણમાં રાત્રિ રોકાણ'),
+   mk([T('સવારે વહેલા વસુધારા તરફ'),P('વસુધારા'),T('ભીમ પુલ'),P('બદ્રીનારાયણ'),P('ચરણપાદુકા'),T('♨️ તપ્ત કુંડ (ગરમ પાણીનો કુંડ)')],'બદ્રીનારાયણ','બદ્રીનારાયણમાં રાત્રિ રોકાણ'),
+   mk([T('બદ્રીનારાયણથી નીકળવું'),P('યોગ બદ્રી'),P('ભવિષ્ય બદ્રી'),T('કર્ણપ્રયાગ તરફ')],'કર્ણપ્રયાગ','કર્ણપ્રયાગ આજુબાજુ રાત્રિ રોકાણ'),
+   mk([P('વૃદ્ધ બદ્રી'),P('આદિ બદ્રી'),T('ગરુડ ગંગા તરફ')],'ગરુડ ગંગા','ગરુડ ગંગા બાજુ રાત્રિ રોકાણ'),
+   mk([P('ઋષિકેશ'),T('લક્ષ્મણ ઝૂલા'),P('હરિદ્વાર')],'હરિદ્વાર','હરિદ્વારમાં રાત્રિ રોકાણ')];
+  D.splice(3,10,...N)}
+ S.mig=13;try{localStorage.setItem(ST,JSON.stringify(S))}catch(e){}}
 
 S.pack=S.pack||PACK.map(t=>({t,d:0}));S.rules=(!S.rules||JSON.stringify(S.rules)===JSON.stringify(OLDRULES))?RULES.slice():S.rules;S.glory=S.glory||{};S.pin=S.pin||{};S.cp=S.cp||[];S.dt=S.dt||{};S.ph=S.ph||{};S.edit=!!S.edit;S.test=!!S.test;
 const IDB={open:()=>new Promise((r,j)=>{try{const q=indexedDB.open('nndev',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j()}catch(e){j()}}),
@@ -1208,7 +1225,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-03-144';
+const VER='2026-12-03-145';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
