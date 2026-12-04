@@ -848,7 +848,7 @@ function renderDay(){
   <div class="plus"><button id="addit" aria-label="કાર્યક્રમ ઉમેરો">+</button><span>બીજું ઉમેરો</span></div>`;
 }
 function editItem(i){
-  if(!ADM)return;
+  if(!ADM||!pgOk('day','add'))return;
   const d=S.days[sel],isNew=i<0,r=isNew?{t:'',x:''}:d.items[i];
   const f=r.n?[{k:'t',l:'સમય',v:r.t},{k:'p',l:'રાત્રિ રોકાણ સ્થળ',v:key(d.night)}]:[{k:'t',l:'સમય',v:r.t},{k:'x',l:'કાર્યક્રમ / સ્થળ',v:r.x},{k:'g',l:'મહિમા (વૈકલ્પિક)',t:'area',v:isNew?'':(S.glory[r.pl]!=null?S.glory[r.pl]:(GLORY[r.pl]||''))}];
   modal({title:isNew?'કાર્યક્રમ ઉમેરો':'ફેરફાર',fields:f,save:v=>{
@@ -882,7 +882,7 @@ const SEC={};
 const secText=k=>(S.secov&&S.secov[k]!=null)?S.secov[k]:((SEC[k]&&SEC[k].b)||'');
 const refreshPlace=()=>document.querySelectorAll('.ov.pv').forEach(o=>o._draw&&o._draw());
 function addImgs(files,arr,done){[...files].slice(0,3).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{arr.push(c.toDataURL('image/jpeg',.6));localStorage.setItem(ST,JSON.stringify(S));done()}catch(_){arr.pop();toast('ફોટો સાચવી શકાયો નહીં (જગ્યા ઓછી)')}};im.src=r.result};r.readAsDataURL(f)})}
-function locEdit(k,done){if(!ADM)return;S.sg=S.sg||{};S.sw=S.sw||{};const nm=k.split('|')[1],ov=document.createElement('div');ov.className='ov';let tabx=(S.sw[k]&&!S.sg[k])?'w':'m';
+function locEdit(k,done){if(!ADM||!pgOk('day','add'))return;S.sg=S.sg||{};S.sw=S.sw||{};const nm=k.split('|')[1],ov=document.createElement('div');ov.className='ov';let tabx=(S.sw[k]&&!S.sg[k])?'w':'m';
  const draw=()=>{ov.innerHTML='<div class="sheet"><h3>📍 '+esc(nm)+'</h3><div class="ltab"><button data-lt="m" class="'+(tabx=='m'?'a':'')+'">📍 નકશાનું લોકેશન</button><button data-lt="w" class="'+(tabx=='w'?'a':'')+'">📝 સ્થાન લખો</button></div>'+(tabx=='m'?'<p style="font-size:12.5px;opacity:.75;margin:2px 0 6px">Google Maps માં જગ્યા પર લાંબું દબાવો, ઉપરના આંકડા અહીં પેસ્ટ કરો. ખાલી રાખો તો કાઢી નંખાશે.</p><label>અક્ષાંશ, રેખાંશ</label><input data-v value="'+esc(S.sg[k]||'')+'">':'<label>આ વસ્તુ ક્યાં છે તે લખો</label><textarea data-v rows="3" placeholder="જેમ કે: મુખ્ય મંદિરની અંદર, પરિક્રમામાં">'+esc(S.sw[k]||'')+'</textarea><p style="font-size:12px;opacity:.6;margin:4px 0 0">ખાલી રાખીને સાચવો તો લખાણ કાઢી નંખાશે.</p>')+'<div class="btns"><button class="b1" data-s>સાચવો</button><button class="b2" data-c>રદ</button></div></div>'};
  draw();document.body.appendChild(ov);
  ov.onclick=e=>{const t=e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();return}
@@ -917,7 +917,7 @@ function secPage(k){const [pn,hh]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('
   else if(t.closest('[data-gop]'))photoPage(k,draw);
   else if(t.closest('[data-up]'))uploadSheet(k,()=>{draw();refreshPlace()});
   else if(t.closest('[data-loc]'))locEdit(k,()=>{draw();refreshPlace()});
-  else if(t.closest('[data-sed]')){if(!ADM)return;ed=true;draw()}
+  else if(t.closest('[data-sed]')){if(!ADM||!pgOk('day','add'))return;ed=true;draw()}
   else if(t.closest('[data-cn]')){ed=false;draw()}
   else if(t.closest('[data-dl]')){if(delSub(pn,hh)){ov.remove();refreshPlace()}}
   else if(t.closest('[data-sv]')){const b=ov.querySelector('[data-tx]').value.trim();
@@ -925,12 +925,12 @@ function secPage(k){const [pn,hh]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('
    else{S.secov=S.secov||{};if(b&&b!==((SEC[k]&&SEC[k].b)||''))S.secov[k]=b;else delete S.secov[k];save();toast('સાચવ્યું')}
    ed=false;draw()}};
 }
-function placeUpload(n,after){if(!ADM)return;const ov=document.createElement('div');ov.className='ov';
+function placeUpload(n,after){if(!ADM||!pgOk('day','add'))return;const ov=document.createElement('div');ov.className='ov';
  ov.innerHTML='<div class="sheet"><h3>➕📷 ફોટો અપલોડ</h3><p style="font-size:13px;opacity:.8;margin:2px 0 8px">'+esc(n)+'</p>'+pkHtml('data-pfile')+'<div class="btns"><button class="b2" data-c>રદ</button></div></div>';
  document.body.appendChild(ov);
  ov.onclick=e=>{if(e.target==ov||e.target.dataset.c!==undefined)ov.remove()};
  ov.onchange=e=>{if(e.target.dataset.pfile===undefined)return;ov.remove();addImgs(e.target.files,(S.ph[n]=S.ph[n]||[]),()=>{toast('ફોટો ઉમેરાયો ✅');after&&after()})}}
-function uploadSheet(k,after){if(!ADM)return;const hh=k.slice(k.indexOf('|')+1),ov=document.createElement('div');ov.className='ov';S.sph=S.sph||{};
+function uploadSheet(k,after){if(!ADM||!pgOk('day','add'))return;const hh=k.slice(k.indexOf('|')+1),ov=document.createElement('div');ov.className='ov';S.sph=S.sph||{};
  ov.innerHTML='<div class="sheet"><h3>➕📷 ફોટો અપલોડ</h3><p style="font-size:13px;opacity:.8;margin:2px 0 8px">'+esc(hh)+'</p>'+pkHtml('data-sfile="'+esc(k)+'"')+'<div class="btns"><button class="b2" data-c>રદ</button></div></div>';
  document.body.appendChild(ov);
  ov.onclick=e=>{if(e.target==ov||e.target.dataset.c!==undefined)ov.remove()};
@@ -1236,7 +1236,7 @@ function openMenu(){const ov=document.createElement('div');ov.className='ov';
   else if(t.dataset.a=='set'){ov.remove();settings()}
  }}
 /* ---------- નવું વર્ઝન / રિફ્રેશ ---------- */
-const VER='2026-12-04-151';
+const VER='2026-12-04-152';
 async function refreshApp(){try{toast('અપડેટ થઈ રહ્યું છે…');if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())}
 async function chkVer(manual){try{const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);
@@ -1273,10 +1273,10 @@ function binBack(n,id){S.bin=S.bin||[];const k=S.bin.findIndex(e=>id?e.id===id:e
   if(e.cp){if(!S.cp.some(c=>c.n==e.cp.n))S.cp.push(e.cp);if(e.gl!=null)S.glory[e.n]=e.gl}else if(S.delp)delete S.delp[e.n];
   e.rows.sort((a,b)=>a.d-b.d||a.i-b.i).forEach(r=>{const d=S.days[r.d];if(d)d.items.splice(Math.min(r.i,d.items.length),0,r.it)});
   save()}
-function binSheet(){const ov=libSheet('🗑 કચરાપેટી','<div class="binl"></div>');const L=ov.querySelector('.binl');
+function binSheet(){if(!pgOk('bin','view'))return;const ov=libSheet('🗑 કચરાપેટી','<div class="binl"></div>');const L=ov.querySelector('.binl');
   const draw=()=>{const B=(S.bin||[]).slice().reverse();L.innerHTML=B.length?B.map(e=>'<div class="ntc"><div class="h"><span>'+esc(e.n)+'</span></div><div class="d">'+esc(new Date(e.at).toLocaleString('gu-IN',{dateStyle:'medium',timeStyle:'short'}))+(e.rows&&e.rows.length?' · દિવસના '+gu(e.rows.length)+' કાર્યક્રમ સાથે':'')+'</div><button class="rst" data-bk="'+esc(e.id)+'">↩️ પાછું લાવો</button><button class="lnk dsb" data-bx="'+esc(e.id)+'">❌ હંમેશ માટે કાઢો</button></div>').join(''):'<div class="vsub">કચરાપેટી ખાલી છે. કાઢેલું સ્થળ અહીં આવશે અને ત્યાં સુધી રહેશે જ્યાં સુધી તમે હંમેશ માટે ન કાઢો.</div>'};
   draw();const old=ov.onclick;ov.addEventListener('click',e=>{const k=e.target.closest('[data-bk]'),x=e.target.closest('[data-bx]');
-    if(k){const id=k.dataset.bk,en=S.bin.find(z=>z.id===id);binBack(en&&en.n,id);draw();renderPlaces();renderDay();toast('પાછું આવી ગયું ✅')}
+    if((k||x)&&!pgOk('bin','add'))return;if(k){const id=k.dataset.bk,en=S.bin.find(z=>z.id===id);binBack(en&&en.n,id);draw();renderPlaces();renderDay();toast('પાછું આવી ગયું ✅')}
     else if(x&&confirm('હંમેશ માટે કાઢી નાખવું છે? પાછું નહિ આવે.')){S.bin=S.bin.filter(z=>z.id!==x.dataset.bx);save();draw()}})}
 function libSheet(title,body){const ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="sheet"><h3>'+title+'</h3>'+body+'<div class="btns"><button class="b2" data-c>બંધ</button></div></div>';document.body.appendChild(ov);
  ov.onclick=e=>{const t=e.target.closest('[data-p]');if(e.target==ov||e.target.dataset.c!==undefined){ov.remove();return}if(t){placeSheet(t.dataset.p)}};return ov}
@@ -1373,7 +1373,7 @@ const roleSet=v=>{try{v?localStorage.setItem('nndev-role',v):localStorage.remove
 function alUid(){try{const t=alMem||alSes();return JSON.parse(atob(t.a.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||''}catch(e){return ''}}
 function alDrop(){pushDrop();lsS(NTK,null);lsS(XWK,null);AC=null;acCacheDrop();alMem=null;alSes(null);alPin(null);roleSet('')}
 function alRevoke(){alDrop();S.yat=S.yat.filter(y=>!y.sid);save();HM=[]}
-async function alRole(){const r=await alApi('rpc/my_role',{method:'POST',body:{}});if(r==='main'||r==='helper'){roleSet(r);return r}return null}
+async function alRole(){const r=await alApi('rpc/my_role',{method:'POST',body:{}});if(r==='main'||r==='helper'){roleSet(r);if(r==='helper')pgLoad();return r}return null}
 function admSheet(title){const ov=document.createElement('div');ov.className='ov al';ov.innerHTML='<div class="sheet"><h3>'+title+'</h3><div class="alx"></div><div class="btns"><button class="b2" data-c>Close</button></div></div>';document.body.appendChild(ov);return ov}
 const admFail=e=>toast(e.status===401?'ફરી લોગિન કરો':navigator.onLine?'કામ ન થયું, ફરી પ્રયત્ન કરો':'ઇન્ટરનેટ ચેક કરો');
 function pwSheet(){if(!ADM||!alSes()){toast('પહેલાં લોગિન કરો');return}const ov=admSheet('🔒 Password'),box=ov.querySelector('.alx');
@@ -1707,11 +1707,15 @@ function yatraSheet(){if(!ADM||roleGet()!=='main')return;const ov=admSheet('🛕
     if(d.sw!==undefined){ask=1;draw()}else if(d.no!==undefined){ask=0;draw()}else if(d.re!==undefined)load();
     else if(d.yes!==undefined){if(busy)return;busy=1;b.disabled=true;const to=!open;try{await alRole();const r=await alApi('yatras?id=eq.north',{method:'PATCH',body:{open:to,changed_at:new Date().toISOString()}});if(!r||!r.length)throw new Error('none');open=to;ask=0;if(!to)alPin(null);draw();toast(to?'યાત્રા ચાલુ ✅':'યાત્રા બંધ ⛔')}catch(x){b.disabled=false;admFail(x)}busy=0}};
   load()}
+const PGK='nndev-perms';
+function pgGet(k){if(roleGet()==='main')return 'main';let p={};try{p=JSON.parse(localStorage.getItem(PGK)||'{}')||{}}catch(e){}return p[k]||({msg:'add',pil:'add',day:'add',bin:'off',acc:'view'})[k]||'off'}
+function pgOk(k,need){const v=pgGet(k),ok=v==='main'||v==='add'||(need==='view'&&v==='view');if(!ok)toast('આ કામનો હક નથી');return ok}
+async function pgLoad(){try{const p=await alApi('rpc/my_perms',{method:'POST',body:{}});if(p&&typeof p==='object')localStorage.setItem(PGK,JSON.stringify(p))}catch(e){}}
 function genPw(){const c='abcdefghjkmnpqrstuvwxyz',n='23456789',g=(z,k)=>{const u=new Uint32Array(k);crypto.getRandomValues(u);return[...u].map(x=>z[x%z.length]).join('')};return g(c,5)+g(n,2)+g(c,3)}
 function admList(){if(!ADM||roleGet()!=='main')return;const ov=admSheet('👥 Admins'),box=ov.querySelector('.alx');let L=[],busy=0;
   const R={main:'👑 Main',helper:'👤 Helper'};
-  async function load(){box.innerHTML='<p>લાવી રહ્યા છીએ…</p>';try{if(await alRole()!=='main'){ov.remove();toast(ADM_ERR.forbidden);return}L=await alApi('admins?select=user_id,name,login,role,active,protected,acc&order=created_at');draw()}catch(e){box.innerHTML='<div class="ale">યાદી ન આવી. ઇન્ટરનેટ ચેક કરો.</div><button class="alb" data-re>🔄</button>'}}
-  function draw(){const me=alUid();box.innerHTML=L.map(a=>'<div class="alc"><b>'+esc(a.name||a.login||'—')+'</b><small>'+R[a.role]+' • '+esc(a.login||'')+(a.active?'':' • ⛔ Off')+(a.protected?' • 🛡 Backup':'')+(a.user_id==me?' • (You)':'')+'</small>'+(a.role==='helper'?'<div class="alr"><span style="align-self:center;font-weight:800">💰</span>'+[['off','❌ Off'],['view','👁 View'],['add','✏️ Add']].map(([k,t])=>'<button class="alb'+((a.acc||'off')===k?' on':'')+'" data-acc="'+k+'" data-who="'+a.user_id+'">'+t+'</button>').join('')+'</div>':'')+(a.protected||a.user_id==me?'':'<div class="alr"><button class="alb" data-role="'+a.user_id+'">'+(a.role=='main'?'👤 Make Helper':'👑 Make Main')+'</button><button class="alb" data-on="'+a.user_id+'">'+(a.active?'⛔ Off':'✅ On')+'</button><button class="alb" data-pw="'+a.user_id+'">🔑 Password</button><button class="alb" data-rm="'+a.user_id+'">🗑 Remove</button></div>')+'</div>').join('')+'<div class="alr"><button class="alb on" data-new>➕ Add Admin</button></div>'}
+  async function load(){box.innerHTML='<p>લાવી રહ્યા છીએ…</p>';try{if(await alRole()!=='main'){ov.remove();toast(ADM_ERR.forbidden);return}L=await alApi('admins?select=user_id,name,login,role,active,protected,acc,p_msg,p_pil,p_day,p_bin&order=created_at');draw()}catch(e){box.innerHTML='<div class="ale">યાદી ન આવી. ઇન્ટરનેટ ચેક કરો.</div><button class="alb" data-re>🔄</button>'}}
+  function draw(){const me=alUid();box.innerHTML=L.map(a=>'<div class="alc"><b>'+esc(a.name||a.login||'—')+'</b><small>'+R[a.role]+' • '+esc(a.login||'')+(a.active?'':' • ⛔ Off')+(a.protected?' • 🛡 Backup':'')+(a.user_id==me?' • (You)':'')+'</small>'+(a.role==='helper'?[['acc','💰 હિસાબ','off'],['p_msg','✉️ સંદેશ','add'],['p_pil','👥 યાત્રાળુ+PIN','add'],['p_day','📅 દિવસ-સ્થળ','add'],['p_bin','🗑 કચરાપેટી','off']].map(([f,lb,df])=>'<div class="alr"><span style="align-self:center;font-weight:800;min-width:96px">'+lb+'</span>'+[['off','❌ Off'],['view','👁 View'],['add','✏️ Add']].map(([k,t])=>'<button class="alb'+((a[f]||df)===k?' on':'')+'" data-acc="'+k+'" data-f="'+f+'" data-who="'+a.user_id+'">'+t+'</button>').join('')+'</div>').join(''):'')+(a.protected||a.user_id==me?'':'<div class="alr"><button class="alb" data-role="'+a.user_id+'">'+(a.role=='main'?'👤 Make Helper':'👑 Make Main')+'</button><button class="alb" data-on="'+a.user_id+'">'+(a.active?'⛔ Off':'✅ On')+'</button><button class="alb" data-pw="'+a.user_id+'">🔑 Password</button><button class="alb" data-rm="'+a.user_id+'">🗑 Remove</button></div>')+'</div>').join('')+'<div class="alr"><button class="alb on" data-new>➕ Add Admin</button></div>'}
   function form(a){box.innerHTML='<form>'+(a?'<p><b>'+esc(a.name||a.login)+'</b></p>':'<label class="sgl" for="admName">Name</label><input id="admName" class="sgi" autocomplete="off"><label class="sgl" for="admUser">Login name (a-z, 0-9)</label><input id="admUser" class="sgi" autocomplete="off" autocapitalize="none" spellcheck="false"><label class="sgl" for="admRole">Role</label><select id="admRole" class="sgi"><option value="helper">👤 Helper</option><option value="main">👑 Main</option></select>')+'<label class="sgl" for="admPw">Password (આપોઆપ)</label><div class="alr" style="flex-wrap:nowrap;align-items:center;gap:8px"><input id="admPw" class="sgi" readonly style="font-weight:800;letter-spacing:1px;flex:1;min-width:0;margin:0"><button type="button" class="alb on" data-gen aria-label="નવો પાસવર્ડ" style="flex:0 0 56px;height:48px">🔄</button><button type="button" class="alb" data-wa aria-label="Save અને WhatsApp" style="flex:0 0 56px;height:48px;font-size:22px">🟢</button></div><div class="ale"></div><button class="b1 sgb">Save</button><button type="button" class="alb" data-back>← Back</button></form>';box.querySelector('#admPw').value=genPw();
     box.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const v=i=>box.querySelector(i).value,er=box.querySelector('.ale'),b=box.querySelector('.sgb');const body=a?{action:'password',user_id:a.user_id}:{action:'add',name:v('#admName').trim(),login:v('#admUser').trim().toLowerCase(),role:v('#admRole')};
       if(!a&&(body.name.length<2||!/^[a-z0-9]{3,20}$/.test(body.login))){er.textContent='નામ લખો. લોગિન નામ 3 થી 20 અંગ્રેજી અક્ષર કે આંકડા.';return}if(v('#admPw').length<8){er.textContent=ADM_ERR.weak;return}body.password=v('#admPw');b.disabled=true;er.textContent='';
@@ -1719,7 +1723,7 @@ function admList(){if(!ADM||roleGet()!=='main')return;const ov=admSheet('👥 Ad
   function done(nm,lg,pw){const t='નરનારાયણ દેવ યાત્રા – ઍડમિન\nLogin: '+lg+'\nPassword: '+pw+'\nhttps://vsbhuj.github.io/nndev/';box.innerHTML='<div class="alc"><b>✅ '+esc(nm)+'</b><small>Login: <b>'+esc(lg)+'</b></small><small>Password: <b style="font-size:20px;letter-spacing:1px">'+esc(pw)+'</b></small><small>આ પાસવર્ડ હવે ફરી દેખાશે નહીં. હમણાં જ મોકલી દો.</small></div><div class="alr"><button class="alb on" data-cpa>📋 કૉપી</button><a class="alb wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">🟢 WhatsApp</a></div><div class="alr"><button class="alb" data-ok>✔ થઈ ગયું</button></div>';box.dataset.t=t}
   ov.onclick=async e=>{e.stopPropagation();if(e.target==ov||e.target.dataset.c!==undefined){ov.remove();return}const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,find=i=>L.find(x=>x.user_id==i);
     if(d.new!==undefined)form();else if(d.back!==undefined)draw();else if(d.gen!==undefined)box.querySelector('#admPw').value=genPw();else if(d.wa!==undefined){box.dataset.w='1';box.querySelector('form').requestSubmit()}else if(d.ok!==undefined)load();else if(d.cpa!==undefined){const t=box.dataset.t||'';try{navigator.clipboard.writeText(t).then(()=>toast('કૉપી થયું ✅'),()=>toast('કૉપી ન થયું'))}catch(_){toast('કૉપી ન થયું')}}else if(d.re!==undefined)load();else if(d.pw)form(find(d.pw));
-    else if(d.acc){if(busy)return;const a=find(d.who);if((a.acc||'off')===d.acc)return;busy=1;try{await alRole();const r=await alApi('admins?user_id=eq.'+encodeURIComponent(a.user_id),{method:'PATCH',body:{acc:d.acc}});if(!r||!r.length)throw new Error('none');a.acc=d.acc;toast('Account હક બદલાયો ✅');draw()}catch(x){admFail(x)}busy=0}
+    else if(d.acc){if(busy)return;const a=find(d.who);const f=d.f||'acc',dv={acc:'off',p_msg:'add',p_pil:'add',p_day:'add',p_bin:'off'}[f];if((a[f]||dv)===d.acc)return;busy=1;try{await alRole();const bd={};bd[f]=d.acc;const r=await alApi('admins?user_id=eq.'+encodeURIComponent(a.user_id),{method:'PATCH',body:bd});if(!r||!r.length)throw new Error('none');a[f]=d.acc;toast('હક બદલાયો ✅');draw()}catch(x){admFail(x)}busy=0}
     else if(d.role){if(busy)return;const a=find(d.role),up=a.role!='main';if(!confirm(a.name+(up?' ને 👑 Main બનાવશો? એ બીજા ઍડમિન ઉમેરી અને કાઢી શકશે.':' ને 👤 Helper કરશો?')))return;busy=1;b.disabled=true;
       try{const st=await admCall({action:'role',user_id:a.user_id,role:up?'main':'helper'});if(st==='ok'){toast('હક બદલાયો ✅');await load()}else{toast(ADM_ERR[st]||'કામ ન થયું');b.disabled=false}}catch(x){b.disabled=false;admFail(x)}busy=0}
     else if(d.on||d.rm){if(busy)return;const a=find(d.on||d.rm);if(!confirm(a.name+(d.rm?' ને ઍડમિનમાંથી કાઢી નાખશો?':a.active?' નો હક બંધ કરશો?':' નો હક ચાલુ કરશો?')))return;busy=1;b.disabled=true;
@@ -1741,10 +1745,10 @@ async function yatFetch(){const[me,p]=await Promise.all([alRole(),alApi('pilgrim
 function yatAuto(){if(ADM&&!S.yat.some(y=>y.sid)&&alSes())yatFetch().catch(()=>{})}
 const PLK='nndev-pins';
 const alPin=v=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(PLK)||'{}');if(v)localStorage.setItem(PLK,JSON.stringify(v));else localStorage.removeItem(PLK)}catch(e){}return {}};
-function alOpen(){if(!ADM)return;const ov=document.createElement('div');ov.className='ov al';ov.innerHTML='<div class="sheet"><h3>🔑 Login</h3><div class="alx"></div><div class="btns"><button class="b2" data-c>Close</button></div></div>';document.body.appendChild(ov);
+function alOpen(){if(!ADM||!pgOk('pil','view'))return;const ov=document.createElement('div');ov.className='ov al';ov.innerHTML='<div class="sheet"><h3>🔑 Login</h3><div class="alx"></div><div class="btns"><button class="b2" data-c>Close</button></div></div>';document.body.appendChild(ov);
   const box=ov.querySelector('.alx'),pins={};let list=[],sec='ભાઈ',busy=0,opn=null,pl=0,yon=true;
   const alive=y=>!!(y.exp&&new Date(y.exp)>new Date());
-  async function issue(y){const c=await alApi('rpc/issue_login_code',{method:'POST',body:{p_pilgrim:y.id}});pins[y.id]=c;y.exp=new Date(Date.now()+36e5).toISOString();const st=alPin();st[y.id]={p:c,x:Date.now()+36e5};alPin(st)}
+  async function issue(y){if(!pgOk('pil','add'))throw new Error('perm');const c=await alApi('rpc/issue_login_code',{method:'POST',body:{p_pilgrim:y.id}});pins[y.id]=c;y.exp=new Date(Date.now()+36e5).toISOString();const st=alPin();st[y.id]={p:c,x:Date.now()+36e5};alPin(st)}
   const fail=e=>{if(e.status===401){alMem=null;alSes(null);login('ફરી લોગિન કરો.')}else toast(navigator.onLine?'કામ ન થયું, ફરી પ્રયત્ન કરો':'ઇન્ટરનેટ ચેક કરો')};
   function login(msg){box.innerHTML='<form><label class="sgl" for="alu">ઍડમિન નામ</label><input id="alu" class="sgi" autocomplete="username" autocapitalize="none" spellcheck="false"><label class="sgl" for="alw">પાસવર્ડ</label><input id="alw" class="sgi" type="password" autocomplete="current-password"><div class="ale">'+(msg||'')+'</div><button class="b1 sgb">લોગિન કરો</button></form>';
     box.querySelector('form').onsubmit=async ev=>{ev.preventDefault();let u=box.querySelector('#alu').value.trim().toLowerCase();const w=box.querySelector('#alw').value,er=box.querySelector('.ale'),b=box.querySelector('button');if(!u||!w){er.textContent='નામ અને પાસવર્ડ લખો.';return}u=alEmail(u);b.disabled=true;er.textContent='';
@@ -1834,7 +1838,7 @@ function pmBuild(ov){if(ADM)return;const sh=ov.querySelector('.sheet'),box=docum
     if(b.dataset.pmh!==undefined){ov.remove();helpMsg('');return}
     if(b.dataset.pms!==undefined){const ta=box.querySelector('textarea'),er=box.querySelector('.ale'),t=ta.value.trim();if(t.length<3){er.textContent='સંદેશ લખો.';return}er.textContent='';
       const q=lsJ(PMQ,[]);q.push({c:uuid(),b:t,t:new Date().toISOString()});lsS(PMQ,JSON.stringify(q));ta.value='';pmDraw(ov);toast('સંદેશ સાચવ્યો ✅',1500);await pmFlush();pmDraw(ov)}}}
-function noteOpen(tb){document.querySelectorAll('.ov.nts').forEach(o=>o.remove());NSNAP=new Set(lsJ(NSK,[]));const ov=document.createElement('div');ov.className='ov nts';ov.dataset.tab=String(tb||0);
+function noteOpen(tb){if(ADM&&!pgOk('msg','view'))return;document.querySelectorAll('.ov.nts').forEach(o=>o.remove());NSNAP=new Set(lsJ(NSK,[]));const ov=document.createElement('div');ov.className='ov nts';ov.dataset.tab=String(tb||0);
   ov.innerHTML='<div class="sheet"><h3>✉️ સંદેશ બોક્સ</h3><div class="ntt"><button type="button" data-tb="0">📢 બધા માટે</button><button type="button" data-tb="1">'+(ADM?'✉️ પસંદ કરેલાને':'✉️ મારા માટે')+'</button><button type="button" data-tb="2">'+(ADM?'📥 યાત્રાળુના':'✍️ એડમીનને')+'</button></div><div class="npx"></div>'+(ADM?'<button class="b1" data-na style="width:100%;margin-bottom:10px;border:0;border-radius:14px;padding:11px;font-weight:800">➕ નવી સૂચના</button>':'')+'<div class="nls"></div><div class="btns"><button class="b2" data-c>બંધ</button></div></div>';
   document.body.appendChild(ov);pmBuild(ov);hmBind(ov);xwBell(ov);if(ADM)xwLoad();ntDraw(0);pushDraw();ntLoad().then(r=>ntDraw(r<0?-1:1));
   ov.onclick=e=>{const t=e.target.closest('button')||e.target;if(t==ov||t.dataset.c!==undefined){ov.remove();return}
@@ -1854,7 +1858,7 @@ function pickPil(cur,cb){const L=S.yat.filter(y=>y.sid&&y.s!=='રદ');
     if(t.dataset.all!==undefined){L.forEach(y=>sel.add(y.sid));draw()}else if(t.dataset.none!==undefined){sel.clear();draw()}
     else if(t.dataset.ok!==undefined){if(!sel.size){toast('ઓછામાં ઓછા એક યાત્રાળુ પસંદ કરો');return}ov.remove();cb([...sel])}}}
 function sh2(ov){const m=ov.querySelector('.sheet');if(m)m.scrollTop=0}
-function noteEdit(n,draft,old){if(!ADM)return;const v0=draft||(n?{t:n.title,d:n.when_text,b:n.body,imp:n.important?'મહત્ત્વની':'સામાન્ય'}:{t:'',d:'',b:'',imp:'સામાન્ય'});
+function noteEdit(n,draft,old){if(!ADM||!pgOk('msg','add'))return;const v0=draft||(n?{t:n.title,d:n.when_text,b:n.body,imp:n.important?'મહત્ત્વની':'સામાન્ય'}:{t:'',d:'',b:'',imp:'સામાન્ય'});
   const ids0=(draft&&draft.ids)||null,toAll='બધા યાત્રાળુ',toSel='પસંદ કરેલા યાત્રાળુ',tgt=n&&Array.isArray(n.to_ids);
   modal({title:n?(tgt?'સંદેશ ફેરફાર':'સૂચના ફેરફાર'):'નવી સૂચના',info:'<p style="font-size:12.5px;opacity:.8;margin:0 0 4px">'+(tgt?'આ સંદેશ ફક્ત પસંદ કરેલા યાત્રાળુને દેખાય છે.':'બધાને મોકલો તો પ્રવેશવાળા બધા યાત્રાળુ અને ઍડમિનને દેખાશે. પસંદ કરેલાને મોકલો તો ફક્ત એ યાત્રાળુને.')+'</p>',fields:[{k:'t',l:'શીર્ષક',v:v0.t},{k:'d',l:'તારીખ / સમય',v:v0.d},{k:'b',l:'વિગત',t:'area',v:v0.b},{k:'imp',l:'પ્રકાર',t:'select',o:['સામાન્ય','મહત્ત્વની'],v:v0.imp}].concat(n?[]:[{k:'to',l:'કોને મોકલવું',t:'select',o:[toAll,toSel],v:(draft&&draft.to)||toAll}]),
     save:async v=>{const x={title:v.t.trim(),when_text:v.d.trim(),body:v.b.trim(),important:v.imp==='મહત્ત્વની'};
